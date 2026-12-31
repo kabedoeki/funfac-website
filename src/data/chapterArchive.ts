@@ -68,6 +68,15 @@ export function chaptersTagged(tag: string): readonly Chapter[] {
   return CHAPTERS.filter((chapter) => chapter.tags.includes(tag)).reverse()
 }
 
+/** The Chapter's place in the reading order, from 1. */
+export function chapterNumber(chapter: Chapter): number {
+  return CHAPTERS.indexOf(chapter) + 1
+}
+
+export function allTags(): ReadonlySet<string> {
+  return new Set(CHAPTERS.flatMap(({ tags }) => tags))
+}
+
 export function chapterPath(chapter: Chapter): string {
   return `/comics/${chapter.id}`
 }

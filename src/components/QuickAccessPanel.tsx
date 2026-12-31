@@ -5,7 +5,6 @@ import faqArt from "../assets/home/faq.webp";
 import noncanonArt from "../assets/home/noncanon.webp";
 import timelineArt from "../assets/home/timeline.webp";
 import worldArt from "../assets/home/world.webp";
-import { characterPath, drMorphine } from "../data/cast.ts";
 import {
   chapterPath,
   firstChapter,
@@ -28,8 +27,7 @@ const TILES: readonly NavTileProps[] = [
     hint: "All the characters",
     art: castArt,
     className: "quick-access-panel__cast",
-    // The only Character for now, until there is a cast page.
-    to: characterPath(drMorphine),
+    to: "/characters",
   },
   {
     label: "FAQ",

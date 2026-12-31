@@ -1,0 +1,54 @@
+.cast-page {
+  /* Fills the window, up to the height in the design. */
+  min-height: clamp(460px, 100svh - 215px, 865px);
+}
+
+.cast-page__grid {
+  position: relative;
+  list-style: none;
+  width: 100%;
+  max-width: 1208px;
+  margin: 0 auto;
+  padding: 55px 24px 24px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 16px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(auto-fill, minmax(max(140px, 22%), 1fr));
+    padding: 32px 20px 20px;
+  }
+}
+
+/* Grey until pointed at, then in its own colours instead of the cyan tint. */
+.cast-page__grid .cast-page__tile {
+  aspect-ratio: 1;
+
+  &::after {
+    content: none;
+  }
+
+  .nav-tile__art {
+    width: 100%;
+    height: 100%;
+    /* Hides the soft edge that the blur makes. */
+    scale: 1.1;
+    object-fit: cover;
+    filter: grayscale(1) blur(1px);
+  }
+
+  &:is(:hover, :focus-visible) .nav-tile__art {
+    filter: none;
+  }
+
+  .nav-tile__text {
+    right: 0;
+    left: 0;
+    text-align: center;
+  }
+
+  .nav-tile__label {
+    font-size: min(24px, 13.2cqi);
+    text-transform: uppercase;
+  }
+}

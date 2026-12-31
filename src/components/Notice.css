@@ -10,14 +10,6 @@
   }
 }
 
-.notice__watermark {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  max-width: calc(100% - 40px);
-  height: auto;
-}
-
 .notice__message {
   position: relative;
   align-self: center;

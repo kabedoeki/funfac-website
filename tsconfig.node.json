@@ -19,5 +19,10 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "src/**/*.test.ts"]
+  "include": [
+    "vite.config.ts",
+    "tools",
+    "src/**/*.test.ts",
+    "src/data/virtual-cast.d.ts"
+  ]
 }

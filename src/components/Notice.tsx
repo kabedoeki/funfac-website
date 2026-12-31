@@ -1,23 +1,25 @@
 import type { ReactNode } from 'react'
-import watermark from '../assets/gear-watermark.svg'
 import BackRow from './BackRow.tsx'
 import Header from './Header.tsx'
 import Panel from './Panel.tsx'
+import Watermark from './Watermark.tsx'
 import './Notice.css'
 
 interface NoticeProps {
   heading: string
+  /** Where the back button leads. Home if left out. */
+  backTo?: string
   children: ReactNode
 }
 
 /** Whole page with a short message in the middle of an empty panel. */
-export default function Notice({ heading, children }: NoticeProps) {
+export default function Notice({ heading, backTo, children }: NoticeProps) {
   return (
     <>
       <Header />
-      <BackRow>
+      <BackRow backTo={backTo}>
         <Panel className="notice" corner>
-          <img className="notice__watermark" src={watermark} alt="" />
+          <Watermark />
           <div className="notice__message">
             <h1 className="notice__heading">{heading}</h1>
             {children}

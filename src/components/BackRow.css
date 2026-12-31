@@ -11,8 +11,9 @@
     align-items: stretch;
   }
 
-  > .panel {
+  > :not(.back-row__link) {
     flex: 1;
+    min-width: 0;
   }
 }
 

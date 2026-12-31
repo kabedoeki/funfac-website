@@ -1,8 +1,28 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { registerHooks } from 'node:module'
 import { test } from 'node:test'
-import { fileURLToPath } from 'node:url'
-import { cast, characterPath, findCharacter, storiesOf } from './cast.ts'
+
+const example = `
+  const blank = { title: '', thumbnail: '', facts: [], links: [], bio: [] }
+  export const cast = [
+    { ...blank, id: 'dr-morphine', name: 'Dr. Morphine' },
+    { ...blank, id: 'nobody', name: 'Nobody' },
+  ]
+`
+
+// Vite makes this module from the content folder. Node gets an example.
+registerHooks({
+  resolve: (specifier, context, next) =>
+    specifier === 'virtual:cast'
+      ? {
+          url: `data:text/javascript,${encodeURIComponent(example)}`,
+          shortCircuit: true,
+        }
+      : next(specifier, context),
+})
+
+const { cast, characterPath, findCharacter, storiesOf } =
+  await import('./cast.ts')
 
 test('every Character is found by id and has their own path', () => {
   for (const character of cast) {
@@ -16,16 +36,10 @@ test('an unknown or missing id finds nobody', () => {
   assert.equal(findCharacter(undefined), undefined)
 })
 
-test('every Character has Stories, all tagged with their name', () => {
-  for (const character of cast) {
-    const stories = storiesOf(character)
-    assert.ok(stories.length > 0, `No Chapter is tagged "${character.name}"`)
-    for (const story of stories) assert.ok(story.tags.includes(character.name))
-  }
-})
-
-test('every portrait file exists', () => {
-  for (const { name, portrait } of cast) {
-    assert.ok(existsSync(fileURLToPath(portrait)), name)
-  }
+test('Stories are the Chapters tagged with the name', () => {
+  const [drMorphine, nobody] = cast
+  const stories = storiesOf(drMorphine)
+  assert.ok(stories.length > 0)
+  for (const story of stories) assert.ok(story.tags.includes(drMorphine.name))
+  assert.deepEqual(storiesOf(nobody), [])
 })

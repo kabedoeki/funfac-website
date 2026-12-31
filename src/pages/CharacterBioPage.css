@@ -1,148 +1,177 @@
-.character-bio-page__grid {
-  padding: 28px 32px 6px;
+.character-bio-page {
   display: grid;
-  grid-template-columns: 260px 1fr 2.6fr;
-  gap: 28px;
-  align-items: start;
+  grid-template-columns: minmax(460px, 530fr) minmax(0, 894fr);
+  gap: 16px;
+  /* Fills the window, up to the height in the design. */
+  min-height: clamp(460px, 100svh - 215px, 865px);
 
   @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-    padding: 20px 20px 0;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.character-bio-page__portrait-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.character-bio {
+  container-type: inline-size;
 }
 
-.character-bio-page__portrait {
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-}
-
-.character-bio-page__portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.character-bio-page__ref-link {
-  margin-top: 14px;
-  display: block;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 11px 0;
-  text-align: center;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.character-bio-page__heading {
-  font-size: 24px;
-  font-weight: 400;
-  margin: 0 0 14px;
-}
-
-.character-bio-page__heading--tight {
-  margin-bottom: 4px;
-}
-
-.character-bio-page__bio-text {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.75;
-}
-
-.character-bio-page__bio-text p {
-  margin: 0 0 16px;
-}
-
-.character-bio-page__bio-text p:last-child {
-  margin-bottom: 0;
-}
-
-.character-bio-page__bio-meta {
-  color: var(--tag-text);
-  font-weight: 600;
-}
-
-.character-bio-page__stories-header {
-  margin-bottom: 14px;
-}
-
-.character-bio-page__stories-subheading {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-dim);
-  letter-spacing: 0.04em;
-}
-
-.character-bio-page__stories-wrap {
-  position: relative;
-}
-
-.character-bio-page__stories-grid {
+/* The portrait runs down the left side, everything else is on its right. */
+.character-bio__body {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-height: 560px;
-  overflow-y: auto;
-  padding-right: 16px;
-  padding-top: 2px;
+  grid-template-columns: minmax(0, 213px) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 15px;
+  padding: 23px 23px 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  @container (max-width: 510px) {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  }
 }
 
-.character-bio-page__story-card {
-  position: relative;
+.character-bio__portrait {
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 1000px;
+  aspect-ratio: 213 / 747;
   border-radius: 8px;
-  overflow: hidden;
-  height: 190px;
+  object-fit: cover;
+
+  /* Beside the facts only, so that the text gets the full width. */
+  @media (max-width: 1024px) {
+    grid-row: 1;
+    max-width: 213px;
+    height: auto;
+  }
+}
+
+.character-bio__facts {
+  margin: 0;
+  padding-left: 9px;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  color: var(--text-muted);
+
+  > div {
+    display: grid;
+    grid-template-columns: 127px 14px minmax(0, 1fr);
+
+    /* The label goes above its value. */
+    @container (max-width: 510px) {
+      display: block;
+      margin-bottom: 6px;
+    }
+  }
+
+  dt {
+    display: contents;
+
+    &::after {
+      content: ':';
+    }
+
+    @container (max-width: 510px) {
+      display: block;
+    }
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: break-word;
+  }
+}
+
+.character-bio__danger > span {
+  display: block;
+}
+
+.character-bio__danger--vigil .character-bio__danger-level {
+  color: #ffe732;
+}
+
+.character-bio__danger--rigid .character-bio__danger-level {
+  color: #ff9f32;
+}
+
+.character-bio__danger--dire .character-bio__danger-level {
+  color: #ff3232;
+}
+
+.character-bio__danger--imminent {
   color: var(--text);
+  text-shadow:
+    0 0 4px #f00,
+    0 0 8px #f00;
+
+  .character-bio__danger-level {
+    color: #7c0000;
+  }
 }
 
-.character-bio-page__story-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: var(--surface-alt);
-  border-radius: 4px;
-  padding: 3px 9px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  z-index: 2;
+.character-bio__redacted {
+  color: #000;
 }
 
-.character-bio-page__story-scrim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 60%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+.character-bio__text {
+  grid-column: 2;
+  margin-top: 31px;
+  padding: 26px 0 0 9px;
+  color: var(--text-muted);
+
+  /* Short line between the facts and the text. */
+  background: linear-gradient(var(--border), var(--border)) 17px 0 / 229px 1px
+    no-repeat;
+
+  &:nth-child(2) {
+    margin-top: 0;
+  }
+
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    padding: 20px 0 0;
+    background-position: 0 0;
+    background-size: 100% 1px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 21px;
+  }
 }
 
-.character-bio-page__story-meta {
-  position: absolute;
-  left: 9px;
-  bottom: 8px;
-  right: 9px;
-  z-index: 2;
-}
+.character-bio__links {
+  grid-column: 2;
+  align-self: end;
+  list-style: none;
+  margin: 0;
+  padding: 24px 0 0;
+  display: grid;
+  gap: 10px;
 
-.character-bio-page__story-date {
-  font-size: 10px;
-  color: var(--tag-text);
-  margin-bottom: 4px;
-}
+  .button-link,
+  .character-bio__credit {
+    display: block;
+    padding: 2px 0;
+    text-align: center;
+  }
 
-.character-bio-page__story-title {
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.2;
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+
+    .button-link {
+      padding: 10px 0;
+    }
+  }
 }

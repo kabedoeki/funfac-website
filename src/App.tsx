@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import Layout from './Layout.tsx'
 import LandingPage from './pages/LandingPage.tsx'
+import CastPage from './pages/CastPage.tsx'
 import CharacterBioPage from './pages/CharacterBioPage.tsx'
 import ComicReaderPage from './pages/ComicReaderPage.tsx'
 import ComingSoonPage from './pages/ComingSoonPage.tsx'
@@ -12,6 +13,7 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<LandingPage />} />
+          <Route path="characters" element={<CastPage />} />
           <Route
             path="characters/:characterId"
             element={<CharacterBioPage />}

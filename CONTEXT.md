@@ -21,10 +21,10 @@ Whether a Chapter is In Progress or Complete. Not a Tag.
 A label on a Chapter, such as a Character's name or a genre.
 
 **Character**:
-A person or Entity in the comic with a bio page. Their name is also the Tag on every Chapter they appear in.
+A person or Entity in the comic, with a folder in `content/cast`. Their name is also the Tag on every Chapter they appear in. Their page says Coming Soon until they have a portrait and a bio.
 
 **Cast**:
-All Characters who have a bio page.
+All Characters, with or without a finished bio.
 
 **Stories**:
-The Chapters tagged with a given Character's name, most recent first. Not a separate kind of content.
+The Chapters tagged with a given Character's name, most recent first. Not a separate kind of content. The bio page lists them under "Chapters".

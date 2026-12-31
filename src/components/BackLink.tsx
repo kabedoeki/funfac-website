@@ -4,11 +4,16 @@ import './BackLink.css'
 interface BackLinkProps {
   /** For placement only. */
   className: string
+  to?: string
 }
 
-export default function BackLink({ className }: BackLinkProps) {
+export default function BackLink({ className, to = '/' }: BackLinkProps) {
   return (
-    <Link to="/" className={`button-link back-link ${className}`} aria-label="Back">
+    <Link
+      to={to}
+      className={`button-link back-link ${className}`}
+      aria-label="Back"
+    >
       ←
     </Link>
   )

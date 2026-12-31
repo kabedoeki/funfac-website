@@ -1,100 +1,121 @@
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import BackRow from "../components/BackRow.tsx";
+import ChapterList from "../components/ChapterList.tsx";
 import Header from "../components/Header.tsx";
 import Panel from "../components/Panel.tsx";
-import { findCharacter, storiesOf, type Character } from "../data/cast.ts";
-import { chapterPath } from "../data/chapterArchive.ts";
+import { findCharacter, storiesOf } from "../data/cast.ts";
+import type { Character, TextRun } from "../data/character.ts";
+import ComingSoonPage from "./ComingSoonPage.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
 import "./CharacterBioPage.css";
+
+const CAST_PATH = "/characters";
 
 export default function CharacterBioPage() {
   const { characterId } = useParams<{ characterId: string }>();
   const character = findCharacter(characterId);
 
   if (!character) return <NotFoundPage />;
-
-  return <CharacterBio character={character} />;
-}
-
-function CharacterBio({ character }: { character: Character }) {
-  const { name, pageTitle, portrait, reference, bio } = character;
+  if (!character.portrait || character.bio.length === 0) {
+    return <ComingSoonPage backTo={CAST_PATH} />;
+  }
 
   return (
     <>
-      <Header title={pageTitle} />
-      <BackRow>
-        <Panel className="character-bio-page" corner>
-          <div className="character-bio-page__grid">
-            <div className="character-bio-page__portrait-container">
-              <div className="character-bio-page__portrait">
-                <img src={portrait} alt={name} />
-              </div>
-              <a
-                className="character-bio-page__ref-link"
-                href={reference.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {reference.label}
-              </a>
-            </div>
-
-            <div>
-              <h2 className="character-bio-page__heading">Bio</h2>
-              <div className="character-bio-page__bio-text">
-                <p>{bio.intro}</p>
-                <p className="character-bio-page__bio-meta">
-                  CLASSIFICATION: {bio.classification}
-                  <br />
-                  DANGER LEVEL: {bio.dangerLevel}
-                </p>
-                {bio.notes.map((note) => (
-                  <p key={note}>{note}</p>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="character-bio-page__stories-header">
-                <h2 className="character-bio-page__heading character-bio-page__heading--tight">
-                  Stories
-                </h2>
-                <p className="character-bio-page__stories-subheading">
-                  (Sorted from: Recent to Oldest)
-                </p>
-              </div>
-
-              <div className="character-bio-page__stories-wrap">
-                <div className="character-bio-page__stories-grid">
-                  {storiesOf(character).map((story) => (
-                    <Link
-                      className="character-bio-page__story-card placeholder-art"
-                      to={chapterPath(story)}
-                      key={story.id}
-                    >
-                      <span className="character-bio-page__story-tag">
-                        {story.status}
-                      </span>
-                      <div
-                        className="character-bio-page__story-scrim"
-                        aria-hidden="true"
-                      />
-                      <div className="character-bio-page__story-meta">
-                        <div className="character-bio-page__story-date">
-                          {story.date}
-                        </div>
-                        <div className="character-bio-page__story-title">
-                          {story.title}
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </Panel>
+      <Header title={character.title} />
+      <BackRow backTo={CAST_PATH}>
+        <div className="character-bio-page">
+          <Bio character={character} />
+          <ChapterList chapters={storiesOf(character)} key={character.id} />
+        </div>
       </BackRow>
     </>
+  );
+}
+
+function Bio({ character }: { character: Character }) {
+  const { name, portrait, facts, danger, links, bio } = character;
+
+  return (
+    <Panel className="character-bio" title="Bio">
+      <div className="character-bio__body">
+        <img className="character-bio__portrait" src={portrait} alt={name} />
+
+        <dl className="character-bio__facts">
+          {facts.map(({ label, value }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>
+                <Text>{value}</Text>
+              </dd>
+            </div>
+          ))}
+          {danger && (
+            <div>
+              <dt>Danger Level</dt>
+              <dd
+                className={`character-bio__danger character-bio__danger--${danger.level.toLowerCase()}`}
+              >
+                <span className="character-bio__danger-level">
+                  {danger.level}
+                </span>
+                {danger.note && <span>{danger.note}</span>}
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        <div className="character-bio__text">
+          {bio.map((paragraph, index) => (
+            <p key={index}>
+              {paragraph.map((run, runIndex) => (
+                <Run {...run} key={runIndex} />
+              ))}
+            </p>
+          ))}
+        </div>
+
+        {links.length > 0 && (
+          <ul className="character-bio__links">
+            {links.map(({ label, url }) => (
+              <li key={label}>
+                {url ? (
+                  <a
+                    className="button-link"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  <span className="character-bio__credit">{label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Panel>
+  );
+}
+
+function Run({ text, style }: TextRun) {
+  const content = <Text>{text}</Text>;
+  if (style === "bold") return <strong>{content}</strong>;
+  if (style === "italic") return <em>{content}</em>;
+  return content;
+}
+
+/** Text in which blocks (█) are black, like a word someone crossed out. */
+function Text({ children }: { children: string }) {
+  return children.split(/(█+)/).map((part, index) =>
+    part.startsWith("█") ? (
+      <span className="character-bio__redacted" key={index}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }

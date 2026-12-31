@@ -25,7 +25,7 @@ export default function NavTile({
   const classes = `nav-tile ${className}`
   const content: ReactNode = (
     <>
-      <img className="nav-tile__art" src={art} alt="" />
+      <img className="nav-tile__art" src={art} alt="" loading="lazy" />
       <span className="nav-tile__text">
         <span className="nav-tile__label">{label}</span>
         {hint && <span className="nav-tile__hint">{hint}</span>}
