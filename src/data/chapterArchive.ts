@@ -11,6 +11,8 @@ export interface Chapter {
   status: 'In Progress' | 'Complete'
   tags: readonly string[]
   pages: readonly ComicPage[]
+  /** Wide picture that announces the Chapter. */
+  cover?: string
 }
 
 export interface ChapterInOrder {
@@ -39,6 +41,11 @@ const CHAPTERS: readonly [Chapter, ...Chapter[]] = [
     status: 'In Progress',
     tags: ['Dr. Morphine', 'Dr. Morgane', 'Comic', 'Romance'],
     pages: [{ id: '5' }],
+    // Not an image import, so that Node can load this file in tests.
+    cover: new URL(
+      '../assets/celebratory-karaoke-cover.webp',
+      import.meta.url,
+    ).href,
   },
 ]
 

@@ -1,77 +1,80 @@
 .about-panel__body {
-  padding: 26px 32px 0;
+  padding: 8px 23px 0;
 }
 
-.about-panel__heading {
-  font-size: 27px;
-  font-weight: 700;
-  margin: 0 0 20px;
-}
-
-.about-panel__logo {
-  background: var(--surface);
+.about-panel__art {
+  aspect-ratio: 847 / 291;
+  margin: 8px 0 22px;
   border-radius: 8px;
-  height: 340px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-  color: var(--text-dim);
+  overflow: hidden;
+  background: #2f2f2f;
 
-  svg {
-    opacity: 0.5;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* The file is stretched tall. Filling the box gives the gear its shape. */
+    object-fit: fill;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 16px;
   }
 }
 
 .about-panel__columns {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr) 291px;
+  gap: 40px;
+  padding: 0 3px;
 
   @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 }
 
 .about-panel__column-heading {
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 7px;
 }
 
 .about-panel__text {
-  font-size: 14.5px;
+  max-width: 477px;
+  font-size: 16px;
   color: var(--text-muted);
-  line-height: 1.75;
-  margin: 0 0 22px;
+  margin: 0 0 21px;
+}
+
+.about-panel__text + .about-panel__column-heading {
+  margin-top: 32px;
 }
 
 .about-panel__text--emphasis {
-  color: var(--tag-text);
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 0;
 }
 
 .about-panel__credits-intro {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin: 0 0 14px;
+  font-size: 16px;
+  margin: 0 0 16px;
 }
 
 .about-panel__credits-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
+  display: grid;
+  gap: 8px;
 
-.about-panel__credits-item {
-  padding: 11px 0;
-  text-align: center;
-  font-weight: 700;
-  font-size: 14px;
+  .button-link {
+    padding: 2px 0;
+
+    /* Easier to hit with a finger. */
+    @media (max-width: 1024px) {
+      padding: 10px 0;
+    }
+  }
 }

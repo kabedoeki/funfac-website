@@ -1,23 +1,30 @@
 .landing__columns {
-  max-width: 1600px;
+  max-width: 1440px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: 894fr 530fr;
+  gap: 16px;
 
+  /* Quick Access comes first when the columns stack. */
   @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+
+    > .about-panel {
+      order: 1;
+    }
   }
 }
 
+/* The warning sits in the About panel. That panel is far down the page on
+   narrow screens, so the warning is at the top there instead. */
 .landing__columns > .warning-banner {
-  grid-column: 1 / -1;
+  @media (min-width: 1024.02px) {
+    display: none;
+  }
 }
 
-/* Quick Access comes first when the columns stack. */
-.landing__columns > .about-panel {
+.landing__columns .about-panel .warning-banner {
   @media (max-width: 1024px) {
-    order: 1;
+    display: none;
   }
 }

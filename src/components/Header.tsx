@@ -1,13 +1,22 @@
 import { useState } from 'react'
+import tumblrIcon from '../assets/tumblr-icon.svg'
 import FunMark from './FunMark.tsx'
 import './Header.css'
 
-const HEADER_ACTIONS = [
-  { glyph: 't', label: 'Text Size' },
-  { glyph: '?', label: 'FAQ' },
-  { glyph: '▶', label: 'Latest Episode' },
-  { glyph: '☺', label: 'Mood Toggle' },
-] as const
+interface HeaderAction {
+  label: string
+  icon: string
+  href: string
+}
+
+/** Only links with a known address: Twitch and merch are still to come. */
+const HEADER_ACTIONS: readonly HeaderAction[] = [
+  {
+    label: 'Ask blog',
+    icon: tumblrIcon,
+    href: 'https://www.tumblr.com/ask-fun-facility',
+  },
+]
 
 interface HeaderProps {
   title?: string
@@ -23,9 +32,7 @@ export default function Header({
   return (
     <header className="header">
       <div className="header__identity">
-        <div className="header__mark">
-          <FunMark variant="icon" />
-        </div>
+        <FunMark size={66} />
         {!minimal && <h1 className="header__title">{title}</h1>}
       </div>
 
@@ -46,13 +53,17 @@ export default function Header({
             popover="auto"
             onToggle={(event) => setIsMenuOpen(event.newState === 'open')}
           >
-            {HEADER_ACTIONS.map(({ glyph, label }) => (
-              <button type="button" className="header__action" key={label}>
-                <span className="header__action-glyph" aria-hidden="true">
-                  {glyph}
-                </span>
+            {HEADER_ACTIONS.map(({ label, icon, href }) => (
+              <a
+                className="header__action"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                key={label}
+              >
+                <img className="header__action-icon" src={icon} alt="" />
                 <span className="header__action-label">{label}</span>
-              </button>
+              </a>
             ))}
           </div>
         </>

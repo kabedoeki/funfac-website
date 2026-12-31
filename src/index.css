@@ -1,28 +1,31 @@
 :root {
-  --bg: #16181a;
-  --panel-bg: #1c1f21;
-  --surface: #101214;
-  --surface-alt: #0c0d0e;
-  --border: #2a2d2f;
+  --bg: #161919;
+  --panel-top: #1e1e21;
+  --panel-bottom: #33343b;
+  --panel-bg: var(--panel-top);
+  --surface: #161616;
+  --surface-alt: #000;
+  --border: #3f3f3f;
 
-  --text: #f1f2f3;
-  --text-muted: #9ba1a5;
-  --text-dim: #6b7175;
-  --text-faint: #4a4f52;
+  --text: #fff;
+  --text-muted: #d4d4d4;
+  --text-dim: #aaa;
+  --text-faint: #616161;
 
-  --accent: #8fe3e3;
-  --accent-hover: #b6efef;
-  --accent-contrast: #101214;
+  --accent: #6effff;
+  --accent-hover: #fff;
+  --accent-contrast: #000;
+  --accent-soft: #94d9da;
 
-  --tag-bg: #2a2d2f;
-  --tag-text: #c7cbce;
+  --tag-bg: #4e4e4e;
+  --tag-text: #aaa;
 
   --placeholder-a: #23272a;
   --placeholder-b: #1c2022;
-  --dot-inactive: #3a3f42;
 
-  --font-mono:
-    'JetBrains Mono', ui-monospace, Consolas, 'SFMono-Regular', monospace;
+  --font-body: 'Fira Code', ui-monospace, Consolas, monospace;
+  --font-button: 'Fira Mono', var(--font-body);
+  --font-label: 'Figtree', system-ui, sans-serif;
 
   color-scheme: dark;
 }
@@ -35,7 +38,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  line-height: 1.32;
+}
+
+/* The design sets Fira Code tightly. Set on every element, not inherited, so
+   that it follows each one's own font size. */
+:where(body *) {
+  letter-spacing: -0.09em;
 }
 
 a {
@@ -59,9 +69,9 @@ a {
 }
 
 .panel {
-  background: var(--panel-bg);
+  background: linear-gradient(var(--panel-top), var(--panel-bottom));
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   position: relative;
 }
@@ -84,11 +94,33 @@ a {
 
 .badge--outline {
   background: var(--surface-alt);
-  border: 1px solid var(--border);
   color: var(--text);
 }
 
 .badge--solid {
   background: var(--tag-bg);
   color: var(--tag-text);
+}
+
+/* Black bar that turns cyan, used for every link that looks like a button. */
+.button-link {
+  display: block;
+  background: var(--surface-alt);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    text-decoration: none;
+  }
 }

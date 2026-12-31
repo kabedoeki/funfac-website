@@ -1,27 +1,74 @@
 .warning-banner {
-  background: var(--accent);
-  border-radius: 6px;
-  padding: 13px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  color: var(--accent-contrast);
 }
 
-.warning-banner__icon {
-  min-width: 60px;
-  height: 12px;
+.warning-banner__track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+}
+
+.warning-banner__stripes {
   flex-shrink: 0;
-  background: repeating-linear-gradient(
-    115deg,
-    var(--accent-contrast) 0 4px,
-    transparent 4px 9px
-  );
+
+  /* Leave the room to the text when it wraps. */
+  @media (max-width: 1024px) {
+    display: none;
+  }
 }
 
 .warning-banner__text {
-  color: var(--accent-contrast);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 0;
+  margin: 0 auto;
+  padding: 0 12px;
+  font-family: 'Finlandica', var(--font-label);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+
+  u {
+    letter-spacing: inherit;
+  }
+}
+
+.warning-banner--sliding {
+  @media (prefers-reduced-motion: no-preference) {
+    container-type: inline-size;
+
+    .warning-banner__track {
+      width: max-content;
+      min-width: 100%;
+      animation: warning-banner-slide 14s ease-in-out infinite;
+    }
+
+    .warning-banner__text {
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    &:hover .warning-banner__track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Slides until the end of the text is in view, waits, and slides back. */
+@keyframes warning-banner-slide {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+
+  45%,
+  70% {
+    transform: translateX(min(0px, 100cqi - 100%));
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }

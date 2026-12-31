@@ -1,13 +1,5 @@
-import './DotGrid.css'
-
-const DOTS = 9
+import dots from '../assets/panel-dots.png'
 
 export default function DotGrid() {
-  return (
-    <div className="dot-grid" aria-hidden="true">
-      {Array.from({ length: DOTS }, (_, index) => (
-        <div className="dot-grid__dot" key={index} />
-      ))}
-    </div>
-  )
+  return <img className="dot-grid" src={dots} width={18} height={18} alt="" />
 }

@@ -1,11 +1,39 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A line along the top with a tapered tab at its left end. */
 .panel__accent-bar {
-  width: var(--accent-bar-width, 24%);
-  height: 5px;
-  background: var(--text);
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  right: 1px;
+  height: 9px;
+  border-top: 1px solid var(--text);
+
+  &::before {
+    content: '';
+    display: block;
+    width: 189px;
+    height: 8px;
+    background: var(--text);
+    clip-path: polygon(0 0, 100% 0, 181.5px 100%, 7.5px 100%);
+  }
+}
+
+.panel__title {
+  margin: 0;
+  padding: 23px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 24px;
+  font-weight: 400;
 }
 
 .panel__corner {
   display: flex;
   justify-content: flex-end;
-  padding: 18px 32px 20px;
+  margin-top: auto;
+  padding: 4px 12px 12px;
 }

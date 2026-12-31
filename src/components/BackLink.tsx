@@ -8,7 +8,7 @@ interface BackLinkProps {
 
 export default function BackLink({ className }: BackLinkProps) {
   return (
-    <Link to="/" className={`back-link ${className}`} aria-label="Back">
+    <Link to="/" className={`button-link back-link ${className}`} aria-label="Back">
       ←
     </Link>
   )

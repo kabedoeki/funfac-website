@@ -1,0 +1,72 @@
+.nav-tile {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: block;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #1e1e21;
+  border-radius: 13px;
+  color: var(--text);
+
+  /* Tints the art, below the text. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #93c9ca;
+    mix-blend-mode: color;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}
+
+.nav-tile__art {
+  position: absolute;
+  filter: blur(1px);
+  transition: filter 0.2s;
+}
+
+.nav-tile__text {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  bottom: 6px;
+  left: 0;
+  text-align: right;
+  line-height: 0.95;
+
+  /* Dark outline around the letters. */
+  -webkit-text-stroke: 5px #1e1e21;
+  paint-order: stroke fill;
+}
+
+.nav-tile__label {
+  display: block;
+  font-family: var(--font-label);
+  /* Shrinks along with the tile, so that the longest label still fits. */
+  font-size: min(20px, 19.6cqi);
+}
+
+.nav-tile__hint {
+  display: none;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+a.nav-tile:is(:hover, :focus-visible) {
+  color: var(--text);
+  text-decoration: none;
+
+  &::after {
+    opacity: 1;
+  }
+
+  .nav-tile__art {
+    filter: brightness(2.2);
+  }
+
+  .nav-tile__hint {
+    display: block;
+  }
+}

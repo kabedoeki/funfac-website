@@ -1,43 +1,74 @@
 import { Link } from "react-router";
+import castArt from "../assets/home/cast.webp";
+import chronologicalArt from "../assets/home/chronological.webp";
+import faqArt from "../assets/home/faq.webp";
+import noncanonArt from "../assets/home/noncanon.webp";
+import timelineArt from "../assets/home/timeline.webp";
+import worldArt from "../assets/home/world.webp";
 import { characterPath, drMorphine } from "../data/cast.ts";
 import {
   chapterPath,
   firstChapter,
   latestChapter,
 } from "../data/chapterArchive.ts";
-import DotGrid from "./DotGrid.tsx";
+import NavTile, { type NavTileProps } from "./NavTile.tsx";
 import Panel from "./Panel.tsx";
 import "./QuickAccessPanel.css";
 
-interface NavItem {
-  label: string;
-  to?: string;
-}
-
-const NAV_TOP: readonly NavItem[] = [
-  { label: "EVERYTHING DR. MORPHINE", to: characterPath(drMorphine) },
-  { label: "CHRONOLOGICAL" },
+const TILES: readonly NavTileProps[] = [
+  {
+    label: "CHRONOLOGICAL",
+    hint: "Read everything in order.",
+    art: chronologicalArt,
+    className: "quick-access-panel__chronological",
+  },
+  {
+    label: "CAST",
+    hint: "All the characters",
+    art: castArt,
+    className: "quick-access-panel__cast",
+    // The only Character for now, until there is a cast page.
+    to: characterPath(drMorphine),
+  },
+  { label: "FAQ", art: faqArt, className: "quick-access-panel__faq" },
+  { label: "WORLD", art: worldArt, className: "quick-access-panel__world" },
+  {
+    label: "TIMELINE",
+    art: timelineArt,
+    className: "quick-access-panel__timeline",
+  },
+  {
+    label: "SHITPOST & NONCANON",
+    art: noncanonArt,
+    className: "quick-access-panel__noncanon",
+    href: "https://www.tumblr.com/ask-fun-facility/search/shitpost",
+  },
 ];
-
-const NAV_BOTTOM: readonly NavItem[] = [
-  { label: "FAQ" },
-  { label: "CAST" },
-  { label: "TIMELINE" },
-  { label: "SHITPOST & NONCANON" },
-];
-
-const PAGINATION_DOTS = 3;
 
 export default function QuickAccessPanel() {
+  const { cover, date, status, title, description } = latestChapter;
+
   return (
-    <Panel className="quick-access-panel">
+    <Panel className="quick-access-panel" title="Quick Access" corner>
       <div className="quick-access-panel__body">
-        <h2 className="quick-access-panel__heading">Quick Access</h2>
+        <nav aria-labelledby="quick-access-navigation">
+          <h3
+            className="quick-access-panel__section-heading"
+            id="quick-access-navigation"
+          >
+            Navigation
+          </h3>
+          <div className="quick-access-panel__tiles">
+            {TILES.map((tile) => (
+              <NavTile {...tile} key={tile.label} />
+            ))}
+          </div>
+        </nav>
 
         <div className="quick-access-panel__section-header">
           <h3 className="quick-access-panel__section-heading">Most Recent</h3>
           <Link
-            className="quick-access-panel__section-link"
+            className="quick-access-panel__text-link"
             to={chapterPath(firstChapter)}
           >
             See From Beginning ↗
@@ -46,104 +77,26 @@ export default function QuickAccessPanel() {
 
         <article className="quick-access-panel__post">
           <div className="quick-access-panel__post-preview placeholder-art">
-            <span className="quick-access-panel__post-preview-label">
-              COMIC PAGE PLACEHOLDER
+            {cover && <img src={cover} alt="" />}
+          </div>
+          <div className="quick-access-panel__post-meta">
+            <span className="quick-access-panel__post-date">{date}</span>
+            <span className="quick-access-panel__post-tag">Comic</span>
+            <span
+              className={`quick-access-panel__post-tag${status === "Complete" ? " quick-access-panel__post-tag--complete" : ""}`}
+            >
+              {status}
             </span>
           </div>
-          <div className="quick-access-panel__post-body">
-            <div className="quick-access-panel__post-tags">
-              <span className="badge badge--outline">{latestChapter.date}</span>
-              {latestChapter.tags.map((tag) => (
-                <span className="badge badge--solid" key={tag}>
-                  {tag}
-                </span>
-              ))}
-              <span className="badge badge--solid">{latestChapter.status}</span>
-            </div>
-            <h4 className="quick-access-panel__post-title">
-              {latestChapter.title}
-            </h4>
-            <p className="quick-access-panel__post-description">
-              {latestChapter.description}
-            </p>
-            <Link to={chapterPath(latestChapter)}>Read More ↗</Link>
-
-            <div className="quick-access-panel__post-footer">
-              <div
-                className="quick-access-panel__pagination"
-                aria-hidden="true"
-              >
-                {Array.from({ length: PAGINATION_DOTS }, (_, index) => (
-                  <div
-                    className={`quick-access-panel__pagination-dot${index === 0 ? " quick-access-panel__pagination-dot--active" : ""}`}
-                    key={index}
-                  />
-                ))}
-              </div>
-              <DotGrid />
-            </div>
-          </div>
+          <h4 className="quick-access-panel__post-title">
+            <Link to={chapterPath(latestChapter)}>{title}</Link>
+          </h4>
+          <p className="quick-access-panel__post-description">{description}</p>
+          {/* The title's link covers the whole card, this included. */}
+          <span className="quick-access-panel__text-link" aria-hidden="true">
+            Read More ↗
+          </span>
         </article>
-
-        <nav aria-label="Navigation">
-          <div className="quick-access-panel__section-header">
-            <h3 className="quick-access-panel__section-heading">Navigation</h3>
-            <a className="quick-access-panel__section-link" href="#">
-              See All ↗
-            </a>
-          </div>
-
-          <div className="quick-access-panel__nav-top">
-            {NAV_TOP.map(({ label, to }) => {
-              const content = (
-                <>
-                  <div
-                    className="quick-access-panel__nav-tile-overlay"
-                    aria-hidden="true"
-                  />
-                  <span className="quick-access-panel__nav-tile-label">
-                    {label}
-                  </span>
-                </>
-              );
-              return to ? (
-                <Link
-                  className="quick-access-panel__nav-tile placeholder-art"
-                  to={to}
-                  key={label}
-                >
-                  {content}
-                </Link>
-              ) : (
-                <a
-                  className="quick-access-panel__nav-tile placeholder-art"
-                  href="#"
-                  key={label}
-                >
-                  {content}
-                </a>
-              );
-            })}
-          </div>
-
-          <div className="quick-access-panel__nav-bottom">
-            {NAV_BOTTOM.map(({ label }) => (
-              <a
-                className="quick-access-panel__nav-tile placeholder-art"
-                href="#"
-                key={label}
-              >
-                <div
-                  className="quick-access-panel__nav-tile-overlay"
-                  aria-hidden="true"
-                />
-                <span className="quick-access-panel__nav-tile-label">
-                  {label}
-                </span>
-              </a>
-            ))}
-          </div>
-        </nav>
       </div>
     </Panel>
   );

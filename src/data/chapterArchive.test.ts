@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import {
   chapterPath,
   chaptersTagged,
@@ -57,4 +59,10 @@ test('every Chapter has pages, unique page ids and its own path', () => {
   const pageIds = read.flatMap(({ pages }) => pages.map((page) => page.id))
   assert.equal(new Set(pageIds).size, pageIds.length)
   assert.equal(new Set(read.map(chapterPath)).size, read.length)
+})
+
+test('every cover file exists', () => {
+  for (const { title, cover } of readThrough()) {
+    if (cover) assert.ok(existsSync(fileURLToPath(cover)), title)
+  }
 })

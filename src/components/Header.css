@@ -1,6 +1,6 @@
 .header {
-  max-width: 1600px;
-  margin: 0 auto 28px;
+  max-width: 1440px;
+  margin: 0 auto 29px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10,25 +10,12 @@
 .header__identity {
   display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.header__mark {
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 10px;
 }
 
 .header__title {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 24px;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -41,7 +28,7 @@
 .header__actions {
   position: static;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   border: none;
@@ -51,24 +38,58 @@
 }
 
 .header__action {
-  width: 52px;
-  height: 52px;
+  position: relative;
+  width: 56px;
+  height: 56px;
   border-radius: 8px;
   background: var(--surface-alt);
-  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: inherit;
-  font-size: 18px;
-  font-weight: 700;
   color: var(--text);
-  padding: 0;
-  cursor: pointer;
+  transition: background-color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    text-decoration: none;
+  }
+}
+
+.header__action-icon {
+  max-width: 30px;
+  height: 30px;
 }
 
 .header__action-label {
-  display: none;
+  font-family: var(--font-button);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* The icon gives way to its label on hover. */
+@media (min-width: 1024.02px) {
+  .header__action-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .header__action:is(:hover, :focus-visible) {
+    .header__action-label {
+      opacity: 1;
+    }
+
+    .header__action-icon {
+      opacity: 0;
+    }
+  }
 }
 
 .header__menu-toggle:focus-visible,
@@ -134,15 +155,16 @@
     border-bottom: none;
   }
 
-  .header__action-glyph {
+  .header__action-icon {
     width: 20px;
-    text-align: center;
-    font-size: 18px;
+    height: 20px;
+  }
+
+  .header__action:is(:hover, :focus-visible) .header__action-icon {
+    filter: invert(1);
   }
 
   .header__action-label {
-    display: inline;
-    letter-spacing: 0.02em;
-    font-weight: 600;
+    font-size: 14px;
   }
 }

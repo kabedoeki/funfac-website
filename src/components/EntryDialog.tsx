@@ -50,7 +50,7 @@ export default function EntryDialog() {
     >
       <div className="entry-dialog">
         <div className="entry-dialog__watermark" aria-hidden="true">
-          <FunMark variant="watermark" />
+          <FunMark size={220} />
         </div>
 
         <button
