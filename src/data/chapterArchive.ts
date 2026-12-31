@@ -10,6 +10,9 @@ export interface ChapterInOrder {
 export const firstChapter: Chapter = chapters[0]
 export const latestChapter: Chapter = chapters[chapters.length - 1]
 
+/** Every Chapter, most recent first. */
+export const newestFirst: readonly Chapter[] = chapters.toReversed()
+
 /** The Chapter with its neighbours in reading order, or undefined if unknown. */
 export function findChapter(id: string | undefined): ChapterInOrder | undefined {
   const index = chapters.findIndex((chapter) => chapter.id === id)
@@ -23,7 +26,7 @@ export function findChapter(id: string | undefined): ChapterInOrder | undefined 
 
 /** Chapters carrying the Tag, most recent first. */
 export function chaptersTagged(tag: string): readonly Chapter[] {
-  return chapters.filter((chapter) => chapter.tags.includes(tag)).reverse()
+  return newestFirst.filter((chapter) => chapter.tags.includes(tag))
 }
 
 export function chapterPath(chapter: Chapter): string {

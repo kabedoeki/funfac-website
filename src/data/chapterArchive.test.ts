@@ -3,8 +3,14 @@ import { test } from 'node:test'
 import '../../tools/testing/stubContent.ts'
 import type { Chapter } from './chapter.ts'
 
-const { chapterPath, chaptersTagged, findChapter, firstChapter, latestChapter } =
-  await import('./chapterArchive.ts')
+const {
+  chapterPath,
+  chaptersTagged,
+  findChapter,
+  firstChapter,
+  latestChapter,
+  newestFirst,
+} = await import('./chapterArchive.ts')
 
 // Walks the archive the way a reader does, using only its interface.
 function readThrough(): Chapter[] {
@@ -38,7 +44,7 @@ test('an unknown or missing id finds nothing', () => {
 })
 
 test('chaptersTagged returns exactly the tagged Chapters, most recent first', () => {
-  const newestFirst = readThrough().reverse()
+  assert.deepEqual(newestFirst, readThrough().reverse())
   for (const tag of new Set(newestFirst.flatMap((chapter) => chapter.tags))) {
     assert.deepEqual(
       chaptersTagged(tag),

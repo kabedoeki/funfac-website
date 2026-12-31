@@ -1,0 +1,16 @@
+.chronology-page {
+  display: grid;
+  grid-template-columns: minmax(280px, 348fr) minmax(0, 1076fr);
+  gap: 16px;
+  /* Fills the window, up to the height in the design. */
+  min-height: clamp(460px, 100svh - 215px, 865px);
+
+  /* The Chapters come first when the panels stack. */
+  @media (max-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .current-happenings {
+      order: 1;
+    }
+  }
+}

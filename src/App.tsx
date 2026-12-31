@@ -3,6 +3,7 @@ import Layout from './Layout.tsx'
 import LandingPage from './pages/LandingPage.tsx'
 import CastPage from './pages/CastPage.tsx'
 import CharacterBioPage from './pages/CharacterBioPage.tsx'
+import ChronologyPage from './pages/ChronologyPage.tsx'
 import ComicReaderPage from './pages/ComicReaderPage.tsx'
 import ComingSoonPage from './pages/ComingSoonPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
@@ -20,7 +21,7 @@ function App() {
           />
           <Route path="comics" element={<ComicReaderPage />} />
           <Route path="comics/:chapterId" element={<ComicReaderPage />} />
-          <Route path="chronology" element={<ComingSoonPage />} />
+          <Route path="chronology" element={<ChronologyPage />} />
           <Route path="faq" element={<ComingSoonPage />} />
           <Route path="world" element={<ComingSoonPage />} />
           <Route path="timeline" element={<ComingSoonPage />} />
