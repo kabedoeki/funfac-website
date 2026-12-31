@@ -21,6 +21,7 @@ const TILES: readonly NavTileProps[] = [
     hint: "Read everything in order.",
     art: chronologicalArt,
     className: "quick-access-panel__chronological",
+    to: "/chronology",
   },
   {
     label: "CAST",
@@ -30,12 +31,23 @@ const TILES: readonly NavTileProps[] = [
     // The only Character for now, until there is a cast page.
     to: characterPath(drMorphine),
   },
-  { label: "FAQ", art: faqArt, className: "quick-access-panel__faq" },
-  { label: "WORLD", art: worldArt, className: "quick-access-panel__world" },
+  {
+    label: "FAQ",
+    art: faqArt,
+    className: "quick-access-panel__faq",
+    to: "/faq",
+  },
+  {
+    label: "WORLD",
+    art: worldArt,
+    className: "quick-access-panel__world",
+    to: "/world",
+  },
   {
     label: "TIMELINE",
     art: timelineArt,
     className: "quick-access-panel__timeline",
+    to: "/timeline",
   },
   {
     label: "SHITPOST & NONCANON",

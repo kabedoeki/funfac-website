@@ -54,7 +54,7 @@
   font-size: 12px;
 }
 
-a.nav-tile:is(:hover, :focus-visible) {
+.nav-tile:is(:hover, :focus-visible) {
   color: var(--text);
   text-decoration: none;
 

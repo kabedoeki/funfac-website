@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import BackLink from "../components/BackLink.tsx";
+import BackRow from "../components/BackRow.tsx";
 import Header from "../components/Header.tsx";
 import Panel from "../components/Panel.tsx";
 import { findCharacter, storiesOf, type Character } from "../data/cast.ts";
@@ -22,9 +22,7 @@ function CharacterBio({ character }: { character: Character }) {
   return (
     <>
       <Header title={pageTitle} />
-      <main className="character-bio-page__row">
-        <BackLink className="character-bio-page__back" />
-
+      <BackRow>
         <Panel className="character-bio-page" corner>
           <div className="character-bio-page__grid">
             <div className="character-bio-page__portrait-container">
@@ -96,7 +94,7 @@ function CharacterBio({ character }: { character: Character }) {
             </div>
           </div>
         </Panel>
-      </main>
+      </BackRow>
     </>
   );
 }

@@ -2,27 +2,25 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import './NavTile.css'
 
-export interface NavTileProps {
+export type NavTileProps = {
   label: string
   /** Extra line, shown on hover. */
   hint?: string
   art: string
   /** For placing the art within the tile. */
   className: string
-  /** Page on this site. */
-  to?: string
-  /** Address on another site. */
-  href?: string
-}
+} & (
+  | { /** Page on this site. */ to: string }
+  | { /** Address on another site. */ href: string }
+)
 
-/** Picture link. Without an address it is only a picture, not a link. */
+/** Picture link. */
 export default function NavTile({
   label,
   hint,
   art,
   className,
-  to,
-  href,
+  ...address
 }: NavTileProps) {
   const classes = `nav-tile ${className}`
   const content: ReactNode = (
@@ -35,19 +33,13 @@ export default function NavTile({
     </>
   )
 
-  if (to) {
-    return (
-      <Link className={classes} to={to}>
-        {content}
-      </Link>
-    )
-  }
-  if (href) {
-    return (
-      <a className={classes} href={href} target="_blank" rel="noreferrer">
-        {content}
-      </a>
-    )
-  }
-  return <div className={classes}>{content}</div>
+  return 'to' in address ? (
+    <Link className={classes} to={address.to}>
+      {content}
+    </Link>
+  ) : (
+    <a className={classes} href={address.href} target="_blank" rel="noreferrer">
+      {content}
+    </a>
+  )
 }

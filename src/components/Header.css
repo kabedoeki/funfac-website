@@ -13,6 +13,11 @@
   gap: 10px;
 }
 
+.header__home {
+  display: flex;
+  flex-shrink: 0;
+}
+
 .header__title {
   font-size: 24px;
   font-weight: 400;
@@ -62,6 +67,12 @@
   height: 30px;
 }
 
+.header__action-glyph {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .header__action-label {
   font-family: var(--font-button);
   font-size: 12px;
@@ -86,7 +97,8 @@
       opacity: 1;
     }
 
-    .header__action-icon {
+    .header__action-icon,
+    .header__action-glyph {
       opacity: 0;
     }
   }
@@ -158,6 +170,12 @@
   .header__action-icon {
     width: 20px;
     height: 20px;
+  }
+
+  .header__action-glyph {
+    width: 20px;
+    font-size: 24px;
+    text-align: center;
   }
 
   .header__action:is(:hover, :focus-visible) .header__action-icon {

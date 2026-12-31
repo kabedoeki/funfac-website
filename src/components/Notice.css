@@ -1,0 +1,48 @@
+.notice {
+  /* Fills the window, up to the height in the design. */
+  min-height: clamp(460px, 100svh - 215px, 865px);
+  justify-content: center;
+
+  .panel__corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+.notice__watermark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100% - 40px);
+  height: auto;
+}
+
+.notice__message {
+  position: relative;
+  align-self: center;
+  width: 477px;
+  max-width: 100%;
+  padding: 24px 0;
+  color: var(--text-muted);
+
+  @media (max-width: 1024px) {
+    width: 517px;
+    padding: 24px 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 21px;
+  }
+}
+
+.notice__heading {
+  margin: 0 0 7px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text);
+}

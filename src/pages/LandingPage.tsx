@@ -7,7 +7,7 @@ import './LandingPage.css'
 export default function LandingPage() {
   return (
     <>
-      <Header />
+      <Header title="WELCOME, VISITOR." />
       <main className="landing__columns">
         <WarningBanner />
         <AboutPanel />

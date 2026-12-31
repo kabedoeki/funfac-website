@@ -1,27 +1,3 @@
-.character-bio-page__row {
-  position: relative;
-  max-width: 1440px;
-  margin: 0 auto;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.character-bio-page__back {
-  margin-top: 7px;
-
-  /* Beside the panel when there is room, so the panel lines up with the header. */
-  @media (min-width: 1640px) {
-    position: absolute;
-    right: calc(100% + 14px);
-  }
-}
-
-.character-bio-page {
-  flex: 1;
-  min-width: 0;
-}
-
 .character-bio-page__grid {
   padding: 28px 32px 6px;
   display: grid;

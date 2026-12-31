@@ -1,0 +1,29 @@
+.back-row {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  > .panel {
+    flex: 1;
+  }
+}
+
+.back-row__link {
+  @media (min-width: 1024.02px) {
+    margin-top: 7px;
+  }
+
+  /* Beside the panel when there is room, so the panel lines up with the header. */
+  @media (min-width: 1640px) {
+    position: absolute;
+    right: calc(100% + 14px);
+  }
+}
