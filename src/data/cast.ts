@@ -10,6 +10,11 @@ export function findCharacter(id: string | undefined): Character | undefined {
   return cast.find((character) => character.id === id)
 }
 
+/** The Character this Tag is the name of, if any. */
+export function characterNamed(tag: string): Character | undefined {
+  return cast.find((character) => character.name === tag)
+}
+
 export function characterPath(character: Character): string {
   return `/characters/${character.id}`
 }

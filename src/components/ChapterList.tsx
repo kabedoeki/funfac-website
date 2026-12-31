@@ -29,6 +29,7 @@ export default function ChapterList({ chapters }: ChapterListProps) {
         <label className="chapter-list__sort">
           Sort
           <select
+            className="select"
             value={oldestFirst ? 'oldest' : 'recent'}
             onChange={(event) => {
               setOldestFirst(event.target.value === 'oldest')

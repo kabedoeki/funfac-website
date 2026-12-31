@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import '../../tools/testing/stubContent.ts'
 
-const { cast, characterPath, findCharacter, storiesOf } =
+const { cast, characterNamed, characterPath, findCharacter, storiesOf } =
   await import('./cast.ts')
 
 test('every Character is found by id and has their own path', () => {
@@ -10,6 +10,11 @@ test('every Character is found by id and has their own path', () => {
     assert.equal(findCharacter(character.id), character)
   }
   assert.equal(new Set(cast.map(characterPath)).size, cast.length)
+})
+
+test('a Tag is matched with the Character of that name', () => {
+  assert.equal(characterNamed('Dr. Morphine')?.id, 'dr-morphine')
+  assert.equal(characterNamed('Comic'), undefined)
 })
 
 test('an unknown or missing id finds nobody', () => {
