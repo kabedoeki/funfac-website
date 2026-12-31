@@ -1,11 +1,5 @@
-.quick-access-panel__accent-bar {
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--text) 0%,
-    var(--text) 30%,
-    transparent 30%
-  );
+.quick-access-panel {
+  --accent-bar-width: 30%;
 }
 
 .quick-access-panel__body {

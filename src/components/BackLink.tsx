@@ -1,0 +1,15 @@
+import { Link } from 'react-router'
+import './BackLink.css'
+
+interface BackLinkProps {
+  /** For placement only. */
+  className: string
+}
+
+export default function BackLink({ className }: BackLinkProps) {
+  return (
+    <Link to="/" className={`back-link ${className}`} aria-label="Back">
+      ←
+    </Link>
+  )
+}

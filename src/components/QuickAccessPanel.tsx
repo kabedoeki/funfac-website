@@ -5,6 +5,8 @@ import {
   firstChapter,
   latestChapter,
 } from "../data/chapterArchive.ts";
+import DotGrid from "./DotGrid.tsx";
+import Panel from "./Panel.tsx";
 import "./QuickAccessPanel.css";
 
 interface NavItem {
@@ -24,13 +26,11 @@ const NAV_BOTTOM: readonly NavItem[] = [
   { label: "SHITPOST & NONCANON" },
 ];
 
-const CORNER_DOTS = 9;
 const PAGINATION_DOTS = 3;
 
 export default function QuickAccessPanel() {
   return (
-    <section className="panel quick-access-panel">
-      <div className="quick-access-panel__accent-bar" />
+    <Panel className="quick-access-panel">
       <div className="quick-access-panel__body">
         <h2 className="quick-access-panel__heading">Quick Access</h2>
 
@@ -80,11 +80,7 @@ export default function QuickAccessPanel() {
                   />
                 ))}
               </div>
-              <div className="dot-grid" aria-hidden="true">
-                {Array.from({ length: CORNER_DOTS }, (_, index) => (
-                  <div className="dot-grid__dot" key={index} />
-                ))}
-              </div>
+              <DotGrid />
             </div>
           </div>
         </article>
@@ -149,6 +145,6 @@ export default function QuickAccessPanel() {
           </div>
         </nav>
       </div>
-    </section>
+    </Panel>
   );
 }

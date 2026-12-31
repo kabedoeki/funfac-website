@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FunMark from './FunMark.tsx'
 import './Header.css'
 
 const HEADER_ACTIONS = [
@@ -23,27 +24,7 @@ export default function Header({
     <header className="header">
       <div className="header__identity">
         <div className="header__mark">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-            <circle
-              cx="17"
-              cy="17"
-              r="13"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="2.5"
-            />
-            <text
-              x="17"
-              y="21"
-              textAnchor="middle"
-              fontFamily="JetBrains Mono"
-              fontWeight="800"
-              fontSize="10"
-              fill="var(--accent)"
-            >
-              FUN
-            </text>
-          </svg>
+          <FunMark variant="icon" />
         </div>
         {!minimal && <h1 className="header__title">{title}</h1>}
       </div>

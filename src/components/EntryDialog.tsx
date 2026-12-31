@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import FunMark from "./FunMark.tsx";
 import "./EntryDialog.css";
 
 const STORAGE_KEY = "funfac:entry-dialog-seen";
@@ -49,27 +50,7 @@ export default function EntryDialog() {
     >
       <div className="entry-dialog">
         <div className="entry-dialog__watermark" aria-hidden="true">
-          <svg width="220" height="220" viewBox="0 0 220 220">
-            <circle
-              cx="110"
-              cy="110"
-              r="86"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="7"
-            />
-            <text
-              x="110"
-              y="128"
-              textAnchor="middle"
-              fontFamily="JetBrains Mono"
-              fontWeight="800"
-              fontSize="46"
-              fill="currentColor"
-            >
-              FUN
-            </text>
-          </svg>
+          <FunMark variant="watermark" />
         </div>
 
         <button

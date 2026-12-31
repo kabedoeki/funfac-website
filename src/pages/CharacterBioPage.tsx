@@ -1,11 +1,11 @@
 import { Link, useParams } from "react-router";
+import BackLink from "../components/BackLink.tsx";
 import Header from "../components/Header.tsx";
+import Panel from "../components/Panel.tsx";
 import { findCharacter, storiesOf, type Character } from "../data/cast.ts";
 import { chapterPath } from "../data/chapterArchive.ts";
 import NotFoundPage from "./NotFoundPage.tsx";
 import "./CharacterBioPage.css";
-
-const CORNER_DOTS = 9;
 
 export default function CharacterBioPage() {
   const { characterId } = useParams<{ characterId: string }>();
@@ -23,13 +23,9 @@ function CharacterBio({ character }: { character: Character }) {
     <>
       <Header title={pageTitle} />
       <main className="character-bio-page__row">
-        <Link to="/" className="character-bio-page__back" aria-label="Back">
-          ←
-        </Link>
+        <BackLink className="character-bio-page__back" />
 
-        <section className="panel character-bio-page">
-          <div className="character-bio-page__accent-bar" />
-
+        <Panel className="character-bio-page" corner>
           <div className="character-bio-page__grid">
             <div className="character-bio-page__portrait-container">
               <div className="character-bio-page__portrait">
@@ -99,15 +95,7 @@ function CharacterBio({ character }: { character: Character }) {
               </div>
             </div>
           </div>
-
-          <div className="character-bio-page__corner">
-            <div className="dot-grid" aria-hidden="true">
-              {Array.from({ length: CORNER_DOTS }, (_, index) => (
-                <div className="dot-grid__dot" key={index} />
-              ))}
-            </div>
-          </div>
-        </section>
+        </Panel>
       </main>
     </>
   );

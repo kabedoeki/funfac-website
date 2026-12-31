@@ -1,15 +1,5 @@
-.about-panel__accent-bar {
-  height: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--text) 0%,
-    var(--text) 24%,
-    transparent 24%
-  );
-}
-
 .about-panel__body {
-  padding: 26px 32px 20px;
+  padding: 26px 32px 0;
 }
 
 .about-panel__heading {
@@ -36,6 +26,11 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
+  color: var(--text-dim);
+
+  svg {
+    opacity: 0.5;
+  }
 }
 
 .about-panel__columns {
@@ -89,10 +84,4 @@
   text-align: center;
   font-weight: 700;
   font-size: 14px;
-}
-
-.about-panel__corner {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 18px;
 }

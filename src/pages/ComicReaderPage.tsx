@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { Navigate, useNavigate, useParams } from 'react-router'
+import BackLink from '../components/BackLink.tsx'
 import Header from '../components/Header.tsx'
 import {
   chapterPath,
@@ -46,9 +47,7 @@ function ComicReader({ chapter, previous, next }: ChapterInOrder) {
     <>
       <Header minimal />
       <div className="comic-reader">
-        <Link to="/" className="comic-reader__back" aria-label="Back">
-          ←
-        </Link>
+        <BackLink className="comic-reader__back" />
 
         <aside className="comic-reader__info panel">
           <div className="comic-reader__info-body">

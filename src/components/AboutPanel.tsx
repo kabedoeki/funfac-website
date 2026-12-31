@@ -1,4 +1,6 @@
 import './AboutPanel.css'
+import FunMark from './FunMark.tsx'
+import Panel from './Panel.tsx'
 import WarningBanner from './WarningBanner.tsx'
 
 const CREDITS = [
@@ -13,54 +15,16 @@ const CREDITS = [
   'Doekimakura',
 ] as const
 
-const CORNER_DOTS = 9
-
 export default function AboutPanel() {
   return (
-    <section className="panel about-panel">
-      <div className="about-panel__accent-bar" />
+    <Panel className="about-panel" corner>
       <div className="about-panel__body">
         <h2 className="about-panel__heading">About F.U.N. Facility</h2>
 
         <WarningBanner className="about-panel__warning" />
 
         <div className="about-panel__logo placeholder-art">
-          <svg
-            width="180"
-            height="180"
-            viewBox="0 0 180 180"
-            style={{ opacity: 0.5 }}
-            aria-hidden="true"
-          >
-            <circle
-              cx="90"
-              cy="90"
-              r="62"
-              fill="none"
-              stroke="var(--text-dim)"
-              strokeWidth="6"
-            />
-            <line
-              x1="90"
-              y1="90"
-              x2="128"
-              y2="58"
-              stroke="var(--text-dim)"
-              strokeWidth="6"
-              strokeLinecap="round"
-            />
-            <text
-              x="90"
-              y="100"
-              textAnchor="middle"
-              fontFamily="JetBrains Mono"
-              fontWeight="800"
-              fontSize="30"
-              fill="var(--text-dim)"
-            >
-              FUN
-            </text>
-          </svg>
+          <FunMark variant="logo" />
         </div>
 
         <div className="about-panel__columns">
@@ -104,15 +68,7 @@ export default function AboutPanel() {
             </ul>
           </div>
         </div>
-
-        <div className="about-panel__corner">
-          <div className="dot-grid" aria-hidden="true">
-            {Array.from({ length: CORNER_DOTS }, (_, index) => (
-              <div className="dot-grid__dot" key={index} />
-            ))}
-          </div>
-        </div>
       </div>
-    </section>
+    </Panel>
   )
 }

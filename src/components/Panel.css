@@ -1,0 +1,11 @@
+.panel__accent-bar {
+  width: var(--accent-bar-width, 24%);
+  height: 5px;
+  background: var(--text);
+}
+
+.panel__corner {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 32px 20px;
+}
