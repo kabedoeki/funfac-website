@@ -1,7 +1,13 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import Header from '../components/Header.tsx'
-import { CHAPTERS, COMIC_PAGES, LATEST_CHAPTER_ID } from '../data/comicPages.ts'
+import {
+  chapterPath,
+  findChapter,
+  latestChapter,
+  type Chapter,
+  type ChapterInOrder,
+} from '../data/chapterArchive.ts'
 import './ComicReaderPage.css'
 
 function ComicPagePlaceholder() {
@@ -15,29 +21,25 @@ function ComicPagePlaceholder() {
 export default function ComicReaderPage() {
   const { chapterId } = useParams<{ chapterId: string }>()
 
-  if (!chapterId || !CHAPTERS.some((chapter) => chapter.id === chapterId)) {
-    return <Navigate to={`/comics/${LATEST_CHAPTER_ID}`} replace />
+  const found = findChapter(chapterId)
+
+  if (!found) {
+    return <Navigate to={chapterPath(latestChapter)} replace />
   }
 
-  return <ComicReader chapterId={chapterId} />
+  return <ComicReader {...found} />
 }
 
-function ComicReader({ chapterId }: { chapterId: string }) {
+function ComicReader({ chapter, previous, next }: ChapterInOrder) {
   const navigate = useNavigate()
-
-  const chapterIndex = CHAPTERS.findIndex((chapter) => chapter.id === chapterId)
-  const chapter = CHAPTERS[chapterIndex]
-  const prevChapter = CHAPTERS[chapterIndex - 1]
-  const nextChapter = CHAPTERS[chapterIndex + 1]
-  const chapterPages = COMIC_PAGES.filter((page) => page.chapterId === chapterId)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [chapterId])
+  }, [chapter.id])
 
-  function goToChapter(target: typeof chapter | undefined) {
+  function goToChapter(target: Chapter | undefined) {
     if (!target) return
-    navigate(`/comics/${target.id}`)
+    navigate(chapterPath(target))
   }
 
   return (
@@ -50,9 +52,10 @@ function ComicReader({ chapterId }: { chapterId: string }) {
 
         <aside className="comic-reader__info panel">
           <div className="comic-reader__info-body">
-            <span className="badge badge--outline comic-reader__date">
-              {chapter.date}
-            </span>
+            <div className="comic-reader__meta">
+              <span className="badge badge--outline">{chapter.date}</span>
+              <span className="badge badge--solid">{chapter.status}</span>
+            </div>
             <h2 className="comic-reader__title">{chapter.title}</h2>
             <p className="comic-reader__description">{chapter.description}</p>
             <div className="comic-reader__scroll-hint">
@@ -65,8 +68,8 @@ function ComicReader({ chapterId }: { chapterId: string }) {
         </aside>
 
         <div className="comic-reader__feed">
-          {chapterPages.map((page, index) => {
-            const isBoundary = index === 0 || index === chapterPages.length - 1
+          {chapter.pages.map((page, index) => {
+            const isBoundary = index === 0 || index === chapter.pages.length - 1
             return (
               <section
                 key={page.id}
@@ -92,16 +95,16 @@ function ComicReader({ chapterId }: { chapterId: string }) {
               <button
                 type="button"
                 className="comic-reader__nav-button"
-                disabled={!prevChapter}
-                onClick={() => goToChapter(prevChapter)}
+                disabled={!previous}
+                onClick={() => goToChapter(previous)}
               >
                 ← Prev Chapter
               </button>
               <button
                 type="button"
                 className="comic-reader__nav-button"
-                disabled={!nextChapter}
-                onClick={() => goToChapter(nextChapter)}
+                disabled={!next}
+                onClick={() => goToChapter(next)}
               >
                 Next Chapter →
               </button>

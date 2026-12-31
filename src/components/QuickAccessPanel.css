@@ -119,6 +119,7 @@
   align-items: center;
   margin-bottom: 12px;
   flex-wrap: wrap;
+  text-transform: uppercase;
 }
 
 .quick-access-panel__post-title {

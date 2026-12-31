@@ -145,6 +145,7 @@
   border-radius: 8px;
   overflow: hidden;
   height: 190px;
+  color: var(--text);
 }
 
 .character-bio-page__story-tag {

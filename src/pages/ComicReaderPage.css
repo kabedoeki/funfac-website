@@ -48,8 +48,10 @@
   flex-direction: column;
 }
 
-.comic-reader__date {
-  align-self: flex-start;
+.comic-reader__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 18px;
 }
 

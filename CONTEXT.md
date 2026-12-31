@@ -1,0 +1,27 @@
+# F.U.N. Facility
+
+The website for the F.U.N. Facility project: one continuous comic and the characters who appear in it.
+
+## Language
+
+**Chapter**:
+One instalment of the comic, made of Comic pages. Chapters have a fixed reading order, and the last one is the latest.
+_Avoid_: Post, episode
+
+**Comic page**:
+A single page of artwork belonging to exactly one Chapter.
+
+**Chapter archive**:
+All Chapters in reading order. A Chapter's date is display text and never decides the order.
+
+**Status**:
+Whether a Chapter is In Progress or Complete. Not a Tag.
+
+**Tag**:
+A label on a Chapter, such as a Character's name or a genre.
+
+**Character**:
+A member of the cast with a bio page.
+
+**Stories**:
+The Chapters tagged with a given Character's name, most recent first. Not a separate kind of content.

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import Header from "../components/Header.tsx";
+import { chapterPath, chaptersTagged } from "../data/chapterArchive.ts";
 import drMorphinePortrait from "../assets/dr-morphine.png";
 import "./CharacterBioPage.css";
 
@@ -14,12 +15,7 @@ const BIO = {
     "Multiple tools, weapons and illegal substances were confiscated under the judgement of Dr. Morgane.",
 } as const;
 
-const STORY_PLACEHOLDER_COUNT = 12;
-const STORIES = Array.from({ length: STORY_PLACEHOLDER_COUNT }, () => ({
-  tag: "Comic",
-  date: "Month 99, 2026",
-  title: "RP TITLE",
-}));
+const STORIES = chaptersTagged("Dr. Morphine");
 
 const CORNER_DOTS = 9;
 
@@ -76,13 +72,14 @@ export default function CharacterBioPage() {
 
               <div className="character-bio-page__stories-wrap">
                 <div className="character-bio-page__stories-grid">
-                  {STORIES.map((story, index) => (
-                    <div
+                  {STORIES.map((story) => (
+                    <Link
                       className="character-bio-page__story-card placeholder-art"
-                      key={index}
+                      to={chapterPath(story)}
+                      key={story.id}
                     >
                       <span className="character-bio-page__story-tag">
-                        {story.tag}
+                        {story.status}
                       </span>
                       <div
                         className="character-bio-page__story-scrim"
@@ -96,7 +93,7 @@ export default function CharacterBioPage() {
                           {story.title}
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>

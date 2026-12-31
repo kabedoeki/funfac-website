@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import {
-  FIRST_CHAPTER_ID,
-  LATEST_CHAPTER_ID,
-} from "../data/comicPages.ts";
+  chapterPath,
+  firstChapter,
+  latestChapter,
+} from "../data/chapterArchive.ts";
 import "./QuickAccessPanel.css";
 
 interface NavItem {
@@ -22,14 +23,6 @@ const NAV_BOTTOM: readonly NavItem[] = [
   { label: "SHITPOST & NONCANON" },
 ];
 
-const RECENT_POST = {
-  date: "MAY 1 2026",
-  tags: ["COMIC", "IN PROGRESS"],
-  title: "Celebratory Karaoke, (Morphine x Morgane)",
-  description:
-    "The Entity side hosted a karaoke party to celebrate their milestone on controlling Director's adaptation... and a certain chemistry... bloomed.",
-} as const;
-
 const CORNER_DOTS = 9;
 const PAGINATION_DOTS = 3;
 
@@ -44,7 +37,7 @@ export default function QuickAccessPanel() {
           <h3 className="quick-access-panel__section-heading">Most Recent</h3>
           <Link
             className="quick-access-panel__section-link"
-            to={`/comics/${FIRST_CHAPTER_ID}`}
+            to={chapterPath(firstChapter)}
           >
             See From Beginning ↗
           </Link>
@@ -58,20 +51,21 @@ export default function QuickAccessPanel() {
           </div>
           <div className="quick-access-panel__post-body">
             <div className="quick-access-panel__post-tags">
-              <span className="badge badge--outline">{RECENT_POST.date}</span>
-              {RECENT_POST.tags.map((tag) => (
+              <span className="badge badge--outline">{latestChapter.date}</span>
+              {latestChapter.tags.map((tag) => (
                 <span className="badge badge--solid" key={tag}>
                   {tag}
                 </span>
               ))}
+              <span className="badge badge--solid">{latestChapter.status}</span>
             </div>
             <h4 className="quick-access-panel__post-title">
-              {RECENT_POST.title}
+              {latestChapter.title}
             </h4>
             <p className="quick-access-panel__post-description">
-              {RECENT_POST.description}
+              {latestChapter.description}
             </p>
-            <Link to={`/comics/${LATEST_CHAPTER_ID}`}>Read More ↗</Link>
+            <Link to={chapterPath(latestChapter)}>Read More ↗</Link>
 
             <div className="quick-access-panel__post-footer">
               <div
