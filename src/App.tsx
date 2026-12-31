@@ -3,6 +3,7 @@ import Layout from './Layout.tsx'
 import LandingPage from './pages/LandingPage.tsx'
 import CharacterBioPage from './pages/CharacterBioPage.tsx'
 import ComicReaderPage from './pages/ComicReaderPage.tsx'
+import NotFoundPage from './pages/NotFoundPage.tsx'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           />
           <Route path="comics" element={<ComicReaderPage />} />
           <Route path="comics/:chapterId" element={<ComicReaderPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

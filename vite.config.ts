@@ -5,4 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/funfac-website',
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      input: ['index.html', '404.html'],
+    },
+  },
 })

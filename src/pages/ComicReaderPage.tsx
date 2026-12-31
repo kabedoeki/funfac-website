@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import Header from '../components/Header.tsx'
 import { CHAPTERS, COMIC_PAGES, LATEST_CHAPTER_ID } from '../data/comicPages.ts'
 import './ComicReaderPage.css'
@@ -44,14 +44,9 @@ function ComicReader({ chapterId }: { chapterId: string }) {
     <>
       <Header minimal />
       <div className="comic-reader">
-        <button
-          type="button"
-          className="comic-reader__back"
-          aria-label="Back"
-          onClick={() => window.history.back()}
-        >
+        <Link to="/" className="comic-reader__back" aria-label="Back">
           ←
-        </button>
+        </Link>
 
         <aside className="comic-reader__info panel">
           <div className="comic-reader__info-body">
