@@ -1,5 +1,6 @@
 import { cast } from 'virtual:cast'
-import { chaptersTagged, type Chapter } from './chapterArchive.ts'
+import type { Chapter } from './chapter.ts'
+import { chaptersTagged } from './chapterArchive.ts'
 import type { Character } from './character.ts'
 
 /** Every Character, in the order of the cast page. */

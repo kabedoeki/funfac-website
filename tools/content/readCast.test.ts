@@ -1,19 +1,12 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join, relative } from 'node:path'
 import { test, type TestContext } from 'node:test'
-import sharp from 'sharp'
+import { makeFolders, makePicture, type Folders } from '../testing/folders.ts'
 import { readCast } from './readCast.ts'
 
-type Files = Record<string, string | Buffer>
+type Files = Folders[string]
 
-const picture = (width: number, height: number) =>
-  sharp({ create: { width, height, channels: 3, background: '#93c9ca' } })
-    .png()
-    .toBuffer()
-const thumbnail = await picture(360, 360)
-const portrait = await picture(320, 1120)
+const thumbnail = await makePicture(360, 360)
+const portrait = await makePicture(320, 1120)
 
 const complete: Files = {
   'bio.md': 'Name: Silk\n---\nA vampire.',
@@ -21,28 +14,10 @@ const complete: Files = {
   'portrait.png': portrait,
 }
 
-/** Reads the folders and lists the problems as "severity path:line message". */
-async function read(
-  t: TestContext,
-  folders: Record<string, Files>,
-  tags?: ReadonlySet<string>,
-) {
-  const root = await mkdtemp(join(tmpdir(), 'cast-'))
-  t.after(() => rm(root, { recursive: true }))
-  for (const [folder, files] of Object.entries(folders)) {
-    await mkdir(join(root, folder))
-    for (const [name, content] of Object.entries(files)) {
-      await writeFile(join(root, folder, name), content)
-    }
-  }
-  const { cast, problems } = await readCast(root, tags)
-  return {
-    cast,
-    problems: problems.map(
-      ({ severity, path, line, message }) =>
-        `${severity} ${relative(root, path).replaceAll('\\', '/')}${line ? `:${line}` : ''} ${message}`,
-    ),
-  }
+async function read(t: TestContext, folders: Folders) {
+  const { root, list } = await makeFolders(t, folders)
+  const { cast, problems } = await readCast(root)
+  return { cast, problems: list(problems) }
 }
 
 /** The problems of one Character with this bio.md. */
@@ -188,15 +163,11 @@ test('two Characters cannot share a name', async (t) => {
 
 test('notes what could be better', async (t) => {
   const cases: [files: Files, expected: RegExp][] = [
-    [{ 'thumbnail.png': await picture(100, 100) }, /^note silk\/thumbnail\.png May look blurry: it is 100x100/],
-    [{ 'thumbnail.png': await picture(800, 400) }, /^note silk\/thumbnail\.png .*should be square/],
+    [{ 'thumbnail.png': await makePicture(100, 100) }, /^note silk\/thumbnail\.png May look blurry: it is 100x100/],
+    [{ 'thumbnail.png': await makePicture(800, 400) }, /^note silk\/thumbnail\.png .*should be square/],
     [{ 'sketch.png': thumbnail }, /^note silk\/sketch\.png Not used/],
   ]
   for (const [files, expected] of cases) {
     assertOnly((await read(t, { silk: { ...complete, ...files } })).problems, expected)
   }
-  assertOnly(
-    (await read(t, { silk: complete }, new Set(['Jack']))).problems,
-    /^note silk\/bio\.md No Chapter has the Tag "Silk"/,
-  )
 })

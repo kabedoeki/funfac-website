@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import BackLink from '../components/BackLink.tsx'
 import Header from '../components/Header.tsx'
+import type { Chapter } from '../data/chapter.ts'
 import {
   chapterPath,
   findChapter,
   latestChapter,
-  type Chapter,
   type ChapterInOrder,
 } from '../data/chapterArchive.ts'
 import './ComicReaderPage.css'
@@ -52,7 +52,9 @@ function ComicReader({ chapter, previous, next }: ChapterInOrder) {
         <aside className="comic-reader__info panel">
           <div className="comic-reader__info-body">
             <div className="comic-reader__meta">
-              <span className="badge badge--outline">{chapter.date}</span>
+              {chapter.date && (
+                <span className="badge badge--outline">{chapter.date}</span>
+              )}
               <span className="badge badge--solid">{chapter.status}</span>
             </div>
             <h2 className="comic-reader__title">{chapter.title}</h2>
@@ -67,17 +69,18 @@ function ComicReader({ chapter, previous, next }: ChapterInOrder) {
         </aside>
 
         <div className="comic-reader__feed">
-          {chapter.pages.map((page, index) => {
-            const isBoundary = index === 0 || index === chapter.pages.length - 1
-            return (
-              <section
-                key={page.id}
-                className={`comic-reader__page${isBoundary ? ' comic-reader__page--auto' : ''}`}
-              >
-                <ComicPagePlaceholder />
-              </section>
-            )
-          })}
+          {chapter.pages.length === 0 && <ComicPagePlaceholder />}
+          {chapter.pages.map(({ src, width, height }, index) => (
+            <img
+              className="comic-reader__page"
+              src={src}
+              width={width}
+              height={height}
+              alt={`Page ${index + 1} of ${chapter.pages.length}`}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              key={src}
+            />
+          ))}
         </div>
 
         <aside className="comic-reader__tags panel">

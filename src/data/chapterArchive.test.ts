@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { fileURLToPath } from 'node:url'
-import {
-  chapterPath,
-  chaptersTagged,
-  findChapter,
-  firstChapter,
-  latestChapter,
-  type Chapter,
-} from './chapterArchive.ts'
+import '../../tools/testing/stubContent.ts'
+import type { Chapter } from './chapter.ts'
+
+const { chapterPath, chaptersTagged, findChapter, firstChapter, latestChapter } =
+  await import('./chapterArchive.ts')
 
 // Walks the archive the way a reader does, using only its interface.
 function readThrough(): Chapter[] {
@@ -53,16 +48,7 @@ test('chaptersTagged returns exactly the tagged Chapters, most recent first', ()
   assert.deepEqual(chaptersTagged('no-such-tag'), [])
 })
 
-test('every Chapter has pages, unique page ids and its own path', () => {
+test('every Chapter has its own path', () => {
   const read = readThrough()
-  for (const { title, pages } of read) assert.ok(pages.length > 0, title)
-  const pageIds = read.flatMap(({ pages }) => pages.map((page) => page.id))
-  assert.equal(new Set(pageIds).size, pageIds.length)
   assert.equal(new Set(read.map(chapterPath)).size, read.length)
-})
-
-test('every cover file exists', () => {
-  for (const { title, cover } of readThrough()) {
-    if (cover) assert.ok(existsSync(fileURLToPath(cover)), title)
-  }
 })

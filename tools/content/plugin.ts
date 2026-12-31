@@ -1,89 +1,150 @@
 import sharp, { type ResizeOptions } from 'sharp'
 import type { Plugin } from 'vite'
+import type { Chapter } from '../../src/data/chapter.ts'
 import type { Character } from '../../src/data/character.ts'
-import { CAST_FOLDER, describe } from './cast.ts'
-import { readCast } from './readCast.ts'
+import {
+  CONTENT_FOLDER,
+  describe,
+  readContent,
+  type Content,
+} from './content.ts'
 
-const ID = 'virtual:cast'
-const RESOLVED_ID = `\0${ID}`
+const MODULES = ['virtual:cast', 'virtual:chapters']
 
-/** Gives the site the cast from content/cast, with its pictures shrunk. */
+/** Where the development server offers the pictures. */
+const DEV_FOLDER = '@content/'
+
+const SIZES = {
+  thumbnail: { width: 400, height: 400, fit: 'cover' },
+  portrait: { width: 1500, height: 1500, fit: 'inside' },
+  cover: { width: 1000, height: 1000, fit: 'inside' },
+  // Twice the width it is shown in. WebP can't be higher than 16383.
+  page: { width: 1280, height: 16000, fit: 'inside' },
+} satisfies Record<string, ResizeOptions>
+
+type Size = keyof typeof SIZES
+
+/** Turns the path of a picture into code for the address of a small copy. */
+type Publish = (path: string, name: string, size: Size) => Promise<string>
+
+function shrink(path: string, size: Size): Promise<Buffer> {
+  return sharp(path)
+    .rotate()
+    .resize({ ...SIZES[size], withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toBuffer()
+}
+
+/** Gives the site what is in the content folder, with its pictures shrunk. */
 export function contentPlugin(): Plugin {
   let isBuild = false
+  let base = '/'
+  let content: Promise<Content> | undefined
+  /** By address. Only used by the development server. */
+  const offered = new Map<string, { path: string; size: Size }>()
 
   return {
     name: 'funfac-content',
 
     configResolved(config) {
       isBuild = config.command === 'build'
+      base = config.base
+    },
+
+    buildStart() {
+      content = undefined
     },
 
     configureServer(server) {
-      server.watcher.add(CAST_FOLDER)
+      server.middlewares.use(async (request, response, next) => {
+        const picture = offered.get(request.url ?? '')
+        if (!picture) return next()
+        try {
+          const data = await shrink(picture.path, picture.size)
+          response.setHeader('Content-Type', 'image/webp')
+          response.setHeader('Cache-Control', 'no-store')
+          response.end(data)
+        } catch (error) {
+          next(error)
+        }
+      })
+
+      server.watcher.add(CONTENT_FOLDER)
       server.watcher.on('all', (_event, path) => {
-        if (!path.startsWith(CAST_FOLDER)) return
-        const module = server.moduleGraph.getModuleById(RESOLVED_ID)
-        if (module) server.moduleGraph.invalidateModule(module)
+        if (!path.startsWith(CONTENT_FOLDER)) return
+        content = undefined
+        for (const id of MODULES) {
+          const module = server.moduleGraph.getModuleById(`\0${id}`)
+          if (module) server.moduleGraph.invalidateModule(module)
+        }
         server.ws.send({ type: 'full-reload' })
       })
     },
 
     resolveId(id) {
-      return id === ID ? RESOLVED_ID : undefined
+      return MODULES.includes(id) ? `\0${id}` : undefined
     },
 
     async load(id) {
-      if (id !== RESOLVED_ID) return
+      if (!MODULES.some((module) => id === `\0${module}`)) return
 
-      const { cast, problems } = await readCast(CAST_FOLDER)
+      content ??= readContent()
+      const { cast, chapters, problems } = await content
       const errors = problems.filter(({ severity }) => severity === 'error')
       if (errors.length > 0) {
-        this.error(`Mistakes in the cast:\n${errors.map(describe).join('\n')}`)
+        this.error(
+          `Mistakes in the content folder:\n${errors.map(describe).join('\n')}`,
+        )
       }
 
-      /** Code for the address of a shrunk copy. */
-      const publish = async (
-        name: string,
-        path: string,
-        size: ResizeOptions,
-      ) => {
-        const source = await sharp(path)
-          .rotate()
-          .resize({ ...size, withoutEnlargement: true })
-          .webp({ quality: 82 })
-          .toBuffer()
+      const publish: Publish = async (path, name, size) => {
         if (!isBuild) {
-          return JSON.stringify(
-            `data:image/webp;base64,${source.toString('base64')}`,
-          )
+          const address = `${base}${DEV_FOLDER}${name}.webp`
+          offered.set(address, { path, size })
+          return JSON.stringify(address)
         }
         const reference = this.emitFile({
           type: 'asset',
           name: `${name}.webp`,
-          source,
+          source: await shrink(path, size),
         })
         return `import.meta.ROLLUP_FILE_URL_${reference}`
       }
 
-      const toCode = async ({ thumbnail, portrait, ...rest }: Character) => {
-        const pictures = await Promise.all([
-          publish(`${rest.id}-thumbnail`, thumbnail, {
-            width: 400,
-            height: 400,
-            fit: 'cover',
-          }),
-          portrait &&
-            publish(`${rest.id}-portrait`, portrait, {
-              width: 1500,
-              height: 1500,
-              fit: 'inside',
-            }),
-        ])
-        return `{ ...${JSON.stringify(rest)}, thumbnail: ${pictures[0]}, portrait: ${pictures[1]} }`
-      }
-
-      const characters = await Promise.all(cast.map(toCode))
-      return `export const cast = [${characters.join(',\n')}]`
+      const [name, items] = id.endsWith('cast')
+        ? ['cast', cast.map((character) => characterCode(character, publish))]
+        : ['chapters', chapters.map((chapter) => chapterCode(chapter, publish))]
+      return `export const ${name} = [${(await Promise.all(items)).join(',\n')}]`
     },
   }
+}
+
+async function characterCode(
+  { thumbnail, portrait, ...rest }: Character,
+  publish: Publish,
+): Promise<string> {
+  const [small, tall] = await Promise.all([
+    publish(thumbnail, `${rest.id}-thumbnail`, 'thumbnail'),
+    portrait && publish(portrait, `${rest.id}-portrait`, 'portrait'),
+  ])
+  return `{ ...${JSON.stringify(rest)}, thumbnail: ${small}, portrait: ${tall} }`
+}
+
+async function chapterCode(
+  { pages, cover, ...rest }: Chapter,
+  publish: Publish,
+): Promise<string> {
+  const prefix = `chapter-${rest.id}`
+  const [wide, ...pageCodes] = await Promise.all([
+    cover && publish(cover, `${prefix}-cover`, 'cover'),
+    ...pages.map(async ({ src, width, height }, index) => {
+      const address = await publish(
+        src,
+        `${prefix}-page-${index + 1}`,
+        'page',
+      )
+      return `{ src: ${address}, width: ${width}, height: ${height} }`
+    }),
+  ])
+  return `{ ...${JSON.stringify(rest)}, cover: ${wide}, pages: [${pageCodes.join(', ')}] }`
 }

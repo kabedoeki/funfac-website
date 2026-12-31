@@ -5,7 +5,7 @@ The website for the F.U.N. Facility project: one continuous comic and the charac
 ## Language
 
 **Chapter**:
-One instalment of the comic, made of Comic pages. Chapters have a fixed reading order, and the last one is the latest.
+One instalment of the comic, made of Comic pages, with a folder in `content/chapters`. The number in the folder's name is its place in the reading order, and the last one is the latest.
 _Avoid_: Post, episode
 
 **Comic page**:

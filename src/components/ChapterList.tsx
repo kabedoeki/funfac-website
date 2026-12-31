@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import {
-  chapterNumber,
-  chapterPath,
-  latestChapter,
-  type Chapter,
-} from '../data/chapterArchive.ts'
+import type { Chapter } from '../data/chapter.ts'
+import { chapterPath, latestChapter } from '../data/chapterArchive.ts'
 import Panel from './Panel.tsx'
 import './ChapterList.css'
 
@@ -60,7 +56,7 @@ export default function ChapterList({ chapters }: ChapterListProps) {
                 to={chapterPath(chapter)}
               >
                 <span className="chapter-list__number">
-                  {String(chapterNumber(chapter)).padStart(2, '0')}
+                  {chapter.id.padStart(2, '0')}
                 </span>
                 <span className="chapter-list__title">
                   {chapter.title}

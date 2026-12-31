@@ -1,25 +1,6 @@
 import assert from 'node:assert/strict'
-import { registerHooks } from 'node:module'
 import { test } from 'node:test'
-
-const example = `
-  const blank = { title: '', thumbnail: '', facts: [], links: [], bio: [] }
-  export const cast = [
-    { ...blank, id: 'dr-morphine', name: 'Dr. Morphine' },
-    { ...blank, id: 'nobody', name: 'Nobody' },
-  ]
-`
-
-// Vite makes this module from the content folder. Node gets an example.
-registerHooks({
-  resolve: (specifier, context, next) =>
-    specifier === 'virtual:cast'
-      ? {
-          url: `data:text/javascript,${encodeURIComponent(example)}`,
-          shortCircuit: true,
-        }
-      : next(specifier, context),
-})
+import '../../tools/testing/stubContent.ts'
 
 const { cast, characterPath, findCharacter, storiesOf } =
   await import('./cast.ts')

@@ -1,17 +1,18 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, parse } from 'node:path'
-import sharp from 'sharp'
 import {
   DANGER_LEVELS,
   type Character,
   type DangerLevel,
 } from '../../src/data/character.ts'
+import {
+  listFolders,
+  measurePicture,
+  reviewPicture,
+  toFolderName,
+  type FileProblem,
+} from './files.ts'
 import { readLabelledText, type Problem } from './labelledText.ts'
-
-export interface FileProblem extends Problem {
-  /** Path of the file or folder it is about. */
-  path: string
-}
 
 export interface CastContent {
   /** In the order of the cast page. Pictures are paths of files. */
@@ -32,8 +33,6 @@ const LABELS = [
   'Artist Link',
 ]
 
-const IMAGE_TYPES = ['.png', '.jpg', '.jpeg', '.webp']
-
 /** Shape and smallest sharp size of each picture. */
 const PICTURES = {
   thumbnail: { width: 360, height: 360, shape: 'square' },
@@ -42,30 +41,13 @@ const PICTURES = {
 
 type Entry = { character: Character; order: number; path: string }
 
-/**
- * Reads one folder per Character.
- * With the Tags in use, it also notes Characters who are in no Chapter.
- */
-export async function readCast(
-  root: string,
-  chapterTags?: ReadonlySet<string>,
-): Promise<CastContent> {
+/** Reads one folder per Character. */
+export async function readCast(root: string): Promise<CastContent> {
   const problems: FileProblem[] = []
   const entries: Entry[] = []
 
-  const items = await readdir(root, { withFileTypes: true })
-  for (const item of items.sort((a, b) => a.name.localeCompare(b.name))) {
-    if (/^[_.]/.test(item.name)) continue
-    const path = join(root, item.name)
-    if (!item.isDirectory()) {
-      problems.push({
-        severity: 'note',
-        path,
-        message: "Not used: it isn't in a character's folder.",
-      })
-      continue
-    }
-    const entry = await readFolder(path, item.name, problems)
+  for (const name of await listFolders(root, 'character', problems)) {
+    const entry = await readFolder(join(root, name), name, problems)
     if (entry) entries.push(entry)
   }
 
@@ -81,13 +63,6 @@ export async function readCast(
       })
     }
     byName.set(name.toLowerCase(), entry)
-    if (chapterTags && !chapterTags.has(name)) {
-      problems.push({
-        severity: 'note',
-        path: entry.path,
-        message: `No Chapter has the Tag "${name}", so the page lists no Chapters.`,
-      })
-    }
   }
 
   entries.sort(
@@ -104,10 +79,7 @@ async function readFolder(
   problems: FileProblem[],
 ): Promise<Entry | undefined> {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
-    const better = id
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+    const better = toFolderName(id)
     problems.push({
       severity: 'error',
       path: folder,
@@ -253,57 +225,28 @@ async function findPicture(
   problems: FileProblem[],
 ): Promise<string | undefined> {
   const named = files.filter((file) => parse(file).name.toLowerCase() === kind)
-  const report = (
-    severity: Problem['severity'],
-    path: string,
-    message: string,
-  ) => problems.push({ severity, path, message })
-
   if (named.length === 0) {
     if (kind === 'thumbnail') {
-      report(
-        'error',
-        folder,
-        'There is no thumbnail. Add thumbnail.png, .jpg or .webp.',
-      )
+      problems.push({
+        severity: 'error',
+        path: folder,
+        message: 'There is no thumbnail. Add thumbnail.png, .jpg or .webp.',
+      })
     }
     return undefined
   }
   if (named.length > 1) {
-    report('error', folder, `Keep only one of these: ${named.join(', ')}.`)
+    problems.push({
+      severity: 'error',
+      path: folder,
+      message: `Keep only one of these: ${named.join(', ')}.`,
+    })
     return undefined
   }
 
   const path = join(folder, named[0])
-  if (!IMAGE_TYPES.includes(parse(path).ext.toLowerCase())) {
-    report('error', path, 'Pictures must be PNG, JPG or WebP.')
-    return undefined
-  }
-
-  const wanted = PICTURES[kind]
-  try {
-    const { info } = await sharp(path)
-      .rotate()
-      .raw()
-      .toBuffer({ resolveWithObject: true })
-    const ratio = info.width / info.height / (wanted.width / wanted.height)
-    if (ratio > 1.25 || ratio < 0.8) {
-      report(
-        'note',
-        path,
-        `This picture should be ${wanted.shape}. Only its middle is shown.`,
-      )
-    }
-    if (info.width < wanted.width || info.height < wanted.height) {
-      report(
-        'note',
-        path,
-        `May look blurry: it is ${info.width}x${info.height}, and at least ${wanted.width}x${wanted.height} is best.`,
-      )
-    }
-  } catch {
-    report('error', path, "This file can't be read as a picture. Export it again.")
-    return undefined
-  }
+  const size = await measurePicture(path, problems)
+  if (!size) return undefined
+  reviewPicture(path, size, PICTURES[kind], problems)
   return path
 }

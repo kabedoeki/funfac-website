@@ -1,11 +1,9 @@
 /** `npm run check-content`: tells what is wrong or unfinished in content/. */
 import { appendFileSync } from 'node:fs'
 import { relative } from 'node:path'
-import { allTags } from '../../src/data/chapterArchive.ts'
-import { CAST_FOLDER, describe } from './cast.ts'
-import { readCast } from './readCast.ts'
+import { describe, readContent } from './content.ts'
 
-const { cast, problems } = await readCast(CAST_FOLDER, allTags())
+const { cast, chapters, problems } = await readContent()
 const errors = problems.filter(({ severity }) => severity === 'error')
 const notes = problems.filter(({ severity }) => severity === 'note')
 
@@ -14,7 +12,7 @@ const lines = [
   ...notes.map((problem) => `note   ${describe(problem)}`),
   errors.length > 0
     ? `${errors.length} to fix. The live site stays as it is until then.`
-    : `The cast is fine: ${cast.length} in total.`,
+    : `No mistakes. Characters: ${cast.length}. Chapters: ${chapters.length}.`,
 ]
 console.log(lines.join('\n'))
 

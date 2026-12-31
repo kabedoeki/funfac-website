@@ -56,7 +56,8 @@ const TILES: readonly NavTileProps[] = [
 ];
 
 export default function QuickAccessPanel() {
-  const { cover, date, status, title, description } = latestChapter;
+  const { pages, date, status, title, description } = latestChapter;
+  const cover = latestChapter.cover ?? pages[0]?.src;
 
   return (
     <Panel className="quick-access-panel" title="Quick Access" corner>

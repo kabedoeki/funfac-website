@@ -14,10 +14,14 @@ export interface LabelledText {
   problems: readonly Problem[]
 }
 
-/** Reads `Label: value` lines, then a `---` line, then ordinary paragraphs. */
+/**
+ * Reads `Label: value` lines, then a `---` line, then ordinary paragraphs.
+ * Without a body, only the labelled lines are expected.
+ */
 export function readLabelledText(
   source: string,
   labels: readonly string[],
+  { hasBody = true } = {},
 ): LabelledText {
   const lines = source.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/)
   const divider = lines.findIndex((line) => /^\s*-{3,}\s*$/.test(line))
@@ -40,7 +44,12 @@ export function readLabelledText(
       problems.push({
         severity: 'error',
         line,
-        message: explainUnknown(colon === -1 ? undefined : typed, labels, divider),
+        message: explainUnknown(
+          colon === -1 ? undefined : typed,
+          labels,
+          hasBody,
+          divider,
+        ),
       })
       // The rest is most likely the text, so one message is enough.
       if (divider === -1 && isSentence(colon === -1 ? text : typed)) break
@@ -68,9 +77,13 @@ export function readLabelledText(
 function explainUnknown(
   typed: string | undefined,
   labels: readonly string[],
+  hasBody: boolean,
   divider: number,
 ): string {
   if (typed === undefined || isSentence(typed)) {
+    if (!hasBody) {
+      return 'Every line must look like "Label: value". Keep a long text on one line.'
+    }
     return divider === -1
       ? 'This looks like the text, but there is no line with only --- above it. Add one.'
       : 'Lines above the --- line must look like "Label: value". Text goes below it.'
