@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import './Header.css'
 
 const HEADER_ACTIONS = [
@@ -18,40 +18,6 @@ export default function Header({
   minimal = false,
 }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const actionsRef = useRef<HTMLDivElement>(null)
-  const firstActionRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (!isMenuOpen) return
-
-    firstActionRef.current?.focus()
-
-    function handlePointerDown(event: PointerEvent) {
-      const target = event.target as Node
-      if (
-        actionsRef.current?.contains(target) ||
-        toggleRef.current?.contains(target)
-      ) {
-        return
-      }
-      setIsMenuOpen(false)
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setIsMenuOpen(false)
-        toggleRef.current?.focus()
-      }
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isMenuOpen])
 
   return (
     <header className="header">
@@ -87,28 +53,20 @@ export default function Header({
           <button
             type="button"
             className="header__menu-toggle"
-            aria-expanded={isMenuOpen}
-            aria-controls="header-actions"
-            aria-haspopup="true"
+            popoverTarget="header-actions"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            ref={toggleRef}
-            onClick={() => setIsMenuOpen((open) => !open)}
           >
             {isMenuOpen ? '✕' : '☰'}
           </button>
 
           <div
-            className={`header__actions${isMenuOpen ? ' header__actions--open' : ''}`}
+            className="header__actions"
             id="header-actions"
-            ref={actionsRef}
+            popover="auto"
+            onToggle={(event) => setIsMenuOpen(event.newState === 'open')}
           >
-            {HEADER_ACTIONS.map(({ glyph, label }, index) => (
-              <button
-                type="button"
-                className="header__action"
-                key={label}
-                ref={index === 0 ? firstActionRef : undefined}
-              >
+            {HEADER_ACTIONS.map(({ glyph, label }) => (
+              <button type="button" className="header__action" key={label}>
                 <span className="header__action-glyph" aria-hidden="true">
                   {glyph}
                 </span>

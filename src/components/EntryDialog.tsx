@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import "./EntryDialog.css";
 
 const STORAGE_KEY = "funfac:entry-dialog-seen";
@@ -22,45 +21,33 @@ function markEntryDialogSeen() {
 
 export default function EntryDialog() {
   const [isOpen, setIsOpen] = useState(() => !hasSeenEntryDialog());
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
+  // showModal, unlike the open attribute, makes the page behind inert.
+  // No cleanup: closing here would count as the visitor dismissing it.
   useEffect(() => {
-    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
 
-    closeButtonRef.current?.focus();
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        close();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
-
-  function close() {
+  function handleClose() {
     markEntryDialogSeen();
     setIsOpen(false);
   }
 
   if (!isOpen) return null;
 
-  return createPortal(
-    <div className="entry-dialog-overlay" onClick={close}>
-      <div
-        className="entry-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="entry-dialog-title"
-        onClick={(event) => event.stopPropagation()}
-      >
+  return (
+    <dialog
+      className="entry-dialog-overlay"
+      aria-labelledby="entry-dialog-title"
+      ref={dialogRef}
+      onClose={handleClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="entry-dialog">
         <div className="entry-dialog__watermark" aria-hidden="true">
           <svg width="220" height="220" viewBox="0 0 220 220">
             <circle
@@ -89,8 +76,7 @@ export default function EntryDialog() {
           type="button"
           className="entry-dialog__close"
           aria-label="Close"
-          ref={closeButtonRef}
-          onClick={close}
+          onClick={() => dialogRef.current?.close()}
         >
           ✕
         </button>
@@ -152,7 +138,6 @@ export default function EntryDialog() {
           </div>
         </div>
       </div>
-    </div>,
-    document.body,
+    </dialog>
   );
 }

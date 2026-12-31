@@ -35,9 +35,18 @@
   display: none;
 }
 
+/* A popover on narrow screens. Here it is a plain, always visible row, so the
+   browser's popover styles are reset. */
 .header__actions {
+  position: static;
   display: flex;
   gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  overflow: visible;
 }
 
 .header__action {
@@ -87,8 +96,8 @@
   .header__actions {
     display: none;
     position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
+    /* Below the menu button, for browsers without anchor positioning */
+    inset: 88px 20px auto auto;
     flex-direction: column;
     gap: 0;
     min-width: 220px;
@@ -96,10 +105,15 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
-    z-index: 20;
+
+    @supports (position-area: bottom span-left) {
+      inset: auto;
+      margin-top: 8px;
+      position-area: bottom span-left;
+    }
   }
 
-  .header__actions--open {
+  .header__actions:popover-open {
     display: flex;
   }
 
