@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { characterPath, drMorphine } from "../data/cast.ts";
 import {
   chapterPath,
   firstChapter,
@@ -12,7 +13,7 @@ interface NavItem {
 }
 
 const NAV_TOP: readonly NavItem[] = [
-  { label: "EVERYTHING DR. MORPHINE", to: "/characters/dr-morphine" },
+  { label: "EVERYTHING DR. MORPHINE", to: characterPath(drMorphine) },
   { label: "CHRONOLOGICAL" },
 ];
 

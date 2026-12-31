@@ -1,28 +1,27 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import Header from "../components/Header.tsx";
-import { chapterPath, chaptersTagged } from "../data/chapterArchive.ts";
-import drMorphinePortrait from "../assets/dr-morphine.png";
+import { findCharacter, storiesOf, type Character } from "../data/cast.ts";
+import { chapterPath } from "../data/chapterArchive.ts";
+import NotFoundPage from "./NotFoundPage.tsx";
 import "./CharacterBioPage.css";
-
-const BIO = {
-  intro:
-    "Contained within F.U.N facility, currently held in captivity under Director's supervision.",
-  classification: "B, C",
-  dangerLevel: "Vigil (keep watch/Moderate danger)",
-  arrival:
-    "The Alien arrived to the facility within an organic spacecraft. The spacecraft was separated, analyzed and is currently held in it's own containment chamber. Regularly fed by the staff. The alien is to remain separated from it or any illegal equipment previously found inside the creature.",
-  confiscation:
-    "Multiple tools, weapons and illegal substances were confiscated under the judgement of Dr. Morgane.",
-} as const;
-
-const STORIES = chaptersTagged("Dr. Morphine");
 
 const CORNER_DOTS = 9;
 
 export default function CharacterBioPage() {
+  const { characterId } = useParams<{ characterId: string }>();
+  const character = findCharacter(characterId);
+
+  if (!character) return <NotFoundPage />;
+
+  return <CharacterBio character={character} />;
+}
+
+function CharacterBio({ character }: { character: Character }) {
+  const { name, pageTitle, portrait, reference, bio } = character;
+
   return (
     <>
-      <Header title="Everything Dr. Morphine <3" />
+      <Header title={pageTitle} />
       <main className="character-bio-page__row">
         <Link to="/" className="character-bio-page__back" aria-label="Back">
           ←
@@ -34,29 +33,30 @@ export default function CharacterBioPage() {
           <div className="character-bio-page__grid">
             <div className="character-bio-page__portrait-container">
               <div className="character-bio-page__portrait">
-                <img src={drMorphinePortrait} alt="Dr. Morphine" />
+                <img src={portrait} alt={name} />
               </div>
               <a
                 className="character-bio-page__ref-link"
-                href="https://toyhou.se/"
+                href={reference.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                Toyhou.se
+                {reference.label}
               </a>
             </div>
 
             <div>
               <h2 className="character-bio-page__heading">Bio</h2>
               <div className="character-bio-page__bio-text">
-                <p>{BIO.intro}</p>
+                <p>{bio.intro}</p>
                 <p className="character-bio-page__bio-meta">
-                  CLASIFICATION: {BIO.classification}
+                  CLASIFICATION: {bio.classification}
                   <br />
-                  DANGER LEVEL: {BIO.dangerLevel}
+                  DANGER LEVEL: {bio.dangerLevel}
                 </p>
-                <p>{BIO.arrival}</p>
-                <p>{BIO.confiscation}</p>
+                {bio.notes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
               </div>
             </div>
 
@@ -72,7 +72,7 @@ export default function CharacterBioPage() {
 
               <div className="character-bio-page__stories-wrap">
                 <div className="character-bio-page__stories-grid">
-                  {STORIES.map((story) => (
+                  {storiesOf(character).map((story) => (
                     <Link
                       className="character-bio-page__story-card placeholder-art"
                       to={chapterPath(story)}

@@ -12,7 +12,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<LandingPage />} />
           <Route
-            path="characters/dr-morphine"
+            path="characters/:characterId"
             element={<CharacterBioPage />}
           />
           <Route path="comics" element={<ComicReaderPage />} />
