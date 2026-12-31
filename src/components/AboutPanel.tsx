@@ -30,7 +30,7 @@ export default function AboutPanel() {
               What is F.U.N. facility?
             </h3>
             <p className="about-panel__text">
-              A derivation from its parent company, F.E.N. (Find. Ecterminate.
+              A derivation from its parent company, F.E.N. (Find. Exterminate.
               Neutralize,) the FUN facility hosts only the MOST 'fun' of
               Entities! Join the 'misadventures' of the cast in this closed
               off, isolated facility located somewhere in America.
@@ -38,7 +38,7 @@ export default function AboutPanel() {
 
             <h3 className="about-panel__column-heading">DISCLAIMER</h3>
             <p className="about-panel__text">
-              We are not, in any shape of form, affiliated with any
+              We are not, in any shape or form, affiliated with any
               corporation nor anyone outside the list of people mentioned
               below.
             </p>

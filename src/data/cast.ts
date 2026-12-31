@@ -31,7 +31,7 @@ export const drMorphine: Character = {
     classification: 'B, C',
     dangerLevel: 'Vigil (keep watch/Moderate danger)',
     notes: [
-      "The Alien arrived to the facility within an organic spacecraft. The spacecraft was separated, analyzed and is currently held in it's own containment chamber. Regularly fed by the staff. The alien is to remain separated from it or any illegal equipment previously found inside the creature.",
+      "The Alien arrived to the facility within an organic spacecraft. The spacecraft was separated, analyzed and is currently held in its own containment chamber. Regularly fed by the staff. The alien is to remain separated from it or any illegal equipment previously found inside the creature.",
       'Multiple tools, weapons and illegal substances were confiscated under the judgement of Dr. Morgane.',
     ],
   },

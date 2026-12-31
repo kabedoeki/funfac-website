@@ -46,7 +46,7 @@ function CharacterBio({ character }: { character: Character }) {
               <div className="character-bio-page__bio-text">
                 <p>{bio.intro}</p>
                 <p className="character-bio-page__bio-meta">
-                  CLASIFICATION: {bio.classification}
+                  CLASSIFICATION: {bio.classification}
                   <br />
                   DANGER LEVEL: {bio.dangerLevel}
                 </p>
