@@ -1,0 +1,23 @@
+.landing__columns {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing__columns > .warning-banner {
+  grid-column: 1 / -1;
+}
+
+/* Quick Access comes first when the columns stack. */
+.landing__columns > .about-panel {
+  @media (max-width: 1024px) {
+    order: 1;
+  }
+}

@@ -1,0 +1,8 @@
+.landing {
+  min-height: 100vh;
+  padding: 40px 56px 64px;
+
+  @media (max-width: 1024px) {
+    padding: 24px 20px 40px;
+  }
+}

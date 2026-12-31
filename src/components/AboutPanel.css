@@ -8,16 +8,6 @@
   margin: 0 0 20px;
 }
 
-.about-panel__warning {
-  margin-bottom: 18px;
-}
-
-.warning-banner.about-panel__warning {
-  @media (max-width: 1024px) {
-    display: none;
-  }
-}
-
 .about-panel__logo {
   background: var(--surface);
   border-radius: 8px;

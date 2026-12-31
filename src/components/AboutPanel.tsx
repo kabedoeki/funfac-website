@@ -1,7 +1,6 @@
 import './AboutPanel.css'
 import FunMark from './FunMark.tsx'
 import Panel from './Panel.tsx'
-import WarningBanner from './WarningBanner.tsx'
 
 const CREDITS = [
   'LiLaiRa',
@@ -20,8 +19,6 @@ export default function AboutPanel() {
     <Panel className="about-panel" corner>
       <div className="about-panel__body">
         <h2 className="about-panel__heading">About F.U.N. Facility</h2>
-
-        <WarningBanner className="about-panel__warning" />
 
         <div className="about-panel__logo placeholder-art">
           <FunMark variant="logo" />
